@@ -1,0 +1,338 @@
+{
+    version: "1.0.9 · 42",
+    title: "Gün detayında takvim yok; renk bölümünde Vardiya Renklerini çevir + Kişiselleştir",
+    lines: [
+      "• Gün detayı ekranındaki tekrar eden \"Yıllık Takvimi\" bölümü kaldırıldı: takvim artık yalnızca Takvim sekmesindeki ana takvimde gösterilir; gün detayı yalnızca o günün bilgilerini ve kayıt panellerini içerir.",
+      "• Ayarlar > Takvim Renkleri > \"Kullanıcı renk ve işaretleri\" yeniden düzenlendi: bölüm başında sabit \"Vardiya Renklerini çevir\" bloğu (1.Vardiya | 2.Vardiya) — hangi vardiyanın Çalışma Günleri renkli olacağı artık hedef seçmeden, doğrudan buradan çevrilir.",
+      "• \"Gün Türü\" bölümünün adı \"Kişiselleştir\" oldu ve 7 butona genişledi: 1.Vardiya | 2.Vardiya | Bayram | Arife | Yıllık izin | Notlar | Ek çalışma. Hangi butona basarsanız onun ayarları altında açılır.",
+      "• Bütün kalınlık girişleri tek aralıkta: 0–4 (vardiya/izin kenarlığı eskiden 0–3, bayram kenarlığı 0–5 idi; her hedef panelinde kalınlık girişi var).",
+      "• Hazır renk seçenekleri \"Şeffaf | Varsayılan | hazır renkler\" düzeninde: \"Varsayılan\" alanı uygulamanın yerleşik rengine tek dokunuşla döndürür; Notlar ve Ek çalışma işaret renglerinde \"Arife metni\" yerine \"Varsayılan\" yazar.",
+      "• Hakkında: \"Versiyon: 1.0.9 · 42\" + \"Sürüm Tarihi: 14122026_2353\" (Türkiye saati, ggaayyyy_hhmm).",
+    ],
+  },
+  {
+    version: "1.0.9 · 41",
+    title: "Not işaretine Hiçbiri; gün detayında akordeon yok; renk ve işaret ayarları tek bölümde",
+    lines: [
+      "• Not işaretlerine \"Hiçbiri\" seçeneği eklendi: Ayarlar > Takvim Renkleri > \"Kullanıcı renk ve işaretleri\" > Not işaretleri > Not stili — \"Hiçbiri\" seçilirse not işaretleri (\"...\", \".\", \"?\", \"!\") takvimde çizilmez; notlar yalnızca gün detayında görünür.",
+      "• Gün detayı ekranındaki \"Yıllık Takvimi\" akordeonu kaldırıldı: yıllık takvim artık sayfanın altında doğrudan, her zaman görünür; aç/kapa davranışı ve buna bağlı kodlar silindi.",
+      "• Ayarlar'daki \"Vardiya stili ve gün işaretleri\" akordeonu kaldırıldı; içeriği \"Vardiya, izin, bayram ve arife renkleri\" bölümüne taşındı ve bu bölümün adı \"Kullanıcı renk ve işaretleri\" oldu. İşaret ayarları kendi alanlarında: vardiya renklerini çevir 1./2. Vardiya hedefinde, yıllık izin işareti Yıllık izin hedefinde; not ve ek çalışma işaretleri bölüm sonunda kendi bloklarında.",
+      "• Hakkında: \"Versiyon: 1.0.9 · 41\" + \"Sürüm Tarihi: 14122026_2238\" (Türkiye saati, ggaayyyy_hhmm).",
+    ],
+  },
+  {
+    version: "1.0.9 · 40",
+    title: "İşaret renkleri ayara bağlandı (varsayılan arife metni); merkezde daire",
+    lines: [
+      "• Ek çalışma işaretine renk ayarı eklendi: Ayarlar > Takvim Renkleri > \"Vardiya stili ve gün işaretleri\" > Gün işaretleri > Ek çalışma > \"Ek çalışma işareti rengi\". Varsayılan \"Arife metni\": işaret, arife günlerinin metin rengini (temadaki arifeText) izler; arife rengini değiştirdiğinizde ek çalışma işareti de aynı rengi alır. Sabit renk isterseniz hazır renklerden seçebilir veya hex kodu yazabilirsiniz.",
+      "• Not işaretine de aynı renk ayarı geldi: \"Not işareti rengi\" — varsayılan \"Arife metni\"; eskiden vurgu rengine bağlıydı. \"...\" (nokta) ve \".\" / \"?\" / \"!\" işaretleri artık seçtiğiniz renkte çizilir.",
+      "• \"Ortada (rakam üstü)\" konumu kaldırıldı: bu konumu seçmiş olanlarda ek çalışma işareti artık \"Merkezde (rakam gizli)\" çizilir; yedekten geri yüklenen eski kayıtlar da otomatik aynı şekilde düzelir.",
+      "• \"Merkezde (rakam gizli)\" konumunda sembol artık işaret rengiyle çizilmiş bir daire içine alınarak hücre ortasında gösterilir — takvimde, yıllık takvimde ve PNG/PDF çıktısında aynı görünüm; daire ve sembol aynı rengi kullanır.",
+      "• Hakkında: \"Versiyon: 1.0.9 · 40\" + \"Sürüm Tarihi: 14122026_2024\" (Türkiye saati, ggaayyyy_hhmm).",
+    ],
+  },
+  {
+    version: "1.0.9 · 39",
+    title: "PNG/PDF'e cihaza kaydet + Kayıtlar'da yıl ve kategori akordeonu",
+    lines: [
+      "• PNG ve PDF çıktılarına \"Cihaza kaydet\" eklendi (Android): PNG ekranlarında paylaş butonunun yanında \"Cihaza kaydet\", Kayıtlar PDF pencerisinde \"PDF oluştur ve cihaza kaydet\" — bir klasör seçersiniz (örn. İndirilenler), dosya oraya yazılır (PNG adı ekran adından, PDF adı \"VardiyaCep-Kayitlar-<tarih>.pdf\"). Paylaş eskisi gibi çalışır; iOS'ta paylaş menüsünden \"Dosyalara kaydet\" zaten var, web'de indirme aynı kalır.",
+      "• JSON dışa aktarımlarına da cihaza kaydet geldi: Ayarlar > Veri yönetimi'nde \"Verileri cihaza kaydet (JSON)\", hesaplama ayarlarında \"Hesaplama ayarlarını cihaza kaydet (JSON)\" — veri yedeğiniz ve hesaplama ayarlarınız seçtiğiniz klasöre yazılır; \"dışa aktar / paylaş\" butonları eskisi gibi paylaşım sayfasını açar.",
+      "• Kayıtlar'da yıl ve kategori akordeonu: Yıllık İzin Dönemleri, Ek Çalışma Kayıtları ve Notlar bölümlerinde yıllar artık akordeon — kapalı başlar, dokununca açılır (tek yıl açık kalır). Ek Çalışma Kayıtları'nda yıl içindeki kategoriler (fazla mesai gün/saat, rapor, G. Marmara geliş/gidiş, tersane) de akordeon: Yıl → Kategori → kayıtlar sırasıyla açılır.",
+      "• Hakkında: \"Versiyon: 1.0.9 · 39\" + \"Sürüm Tarihi: 14122026_1359\" (Türkiye saati, ggaayyyy_hhmm).",
+    ],
+  },
+  {
+    version: "1.0.9 · 38",
+    title: "İşaret iyileştirmeleri: merkez konumu (rakam gizli), izin işareti kalınlığı, küçük x merkezde",
+    lines: [
+      "• Ek çalışma işaretine yeni konum: \"Merkezde (rakam gizli)\" — gün rakamı gizlenip sembol hücrenin ortasında büyükçe çizilir; diğer konum seçimleriyle birlikte kullanılabilir. Takvim PNG'sinde ve yıllık takvimde de aynı davranış; PNG'de \"Takvim işaretlerini göster\" kapatılırsa rakam yeniden görünür.",
+      "• Yıllık izin işaretine kalınlık ayarı: Ayarlar > Takvim Renkleri > \"Vardiya stili ve gün işaretleri\" > Gün işaretleri > Yıllık izin > \"Yıllık izin işareti kalınlığı\" (0 = ince … 4 = çok kalın) — /, \\, X ve — çizgilerinin kalınlığını değiştirir; varsayılan 1 (eski görünüm).",
+      "• Küçük \"x\" izin işareti sağ üst köşeden hücrenin merkezine taşındı; rakamla birlikte görünür. Kalınlık ayarı x'in boyutunu da değiştirir.",
+      "• Hakkında: \"Versiyon: 1.0.9 · 38\" + \"Sürüm Tarihi: 13122026_2329\" (Türkiye saati, ggaayyyy_hhmm).",
+    ],
+  },
+  {
+    version: "1.0.9 · 37",
+    title: "Takvim gün işaretleri: ek çalışma sembolü, konumu ve kalınlığı; PNG'de göster/gizle",
+    lines: [
+      "• Gün detayından \"Çalışma ekle\" yaptığınız günlerde artık sabit \"+\" yerine seçtiğiniz sembol çizilir: hiçbiri, ✓, ❤︎, 🔥, ₺ — varsayılan ₺.",
+      "• İşaretin yerini siz seçin: Solunda, Ortada (rakam üstünde), Sağında — birden fazla yer seçilebilir, işaret her seçili konumda çizilir; varsayılan ortada.",
+      "• Ek çalışma işareti için kalınlık ayarı: 0 = ince … 4 = çok kalın, varsayılan 2.",
+      "• Ayarlar > Takvim Renkleri > \"Vardiya stili ve gün işaretleri\" yeniden düzenlendi: \"Vardiya renklerini çevir\" (1.Vardiya | 2.Vardiya) ve \"Gün işaretleri\" kategorisi (Yıllık izin | Not stili | Ek çalışma) — butonla seçilen kategoriye göre işaret seçenekleri ve açıklama metni değişir; kalınlık, seçili kategorinin işaretine uygulanır.",
+      "• Takvim PNG indirmeye onay kutusu eklendi: \"Takvim işaretlerini göster\" (4×3 yatay / 3×4 dikey seçeneklerinin yanında) — kapatılırsa PNG'de izin, not ve ek çalışma işaretleri çizilmez; hücre renkleri ve kenarlıklar aynen kalır.",
+      "• Hakkında: \"Versiyon: 1.0.9 · 37\" + \"Sürüm Tarihi: 13122026_2259\" (Türkiye saati, ggaayyyy_hhmm).",
+    ],
+  },
+  {
+    version: "1.0.9 · 36",
+    title: "Hesap kilidi dışa/içe aktarıma eklendi: kilitli dönem ayarları dosyada taşınır",
+    lines: [
+      "• \"Hesaplama ayarlarını JSON dışa aktar\" dosyası artık \"Şu tarihe kilitle\" kayıtlarını da içerir: kilitli dönem ayarları (aralarındaki ayların hesaplandığı kilit değerleri) dosyada taşınır, içe aktarımda aktif olarak yüklenir.",
+      "• İçe aktarımda kilitler tarihe göre güvene alınır (bozuk satırlar atılır, eksik değerler varsayılanla tamamlanır); dosyada kilit listesi varsa mevcut kilitlerin yerine geçer, ·33 öncesi dosyalarda alan yoksa mevcut kilitlere dokunulmaz.",
+      "• Sendika oranları (·35), Tazminat değişkenleri (·33) ve hesap kilidi aynı dosyada taşınır — gövdede ve her kilidin kendi kayıtlı değerlerinde.",
+      "• Mesajlar: dışa aktarımda \"N hesap kilidi dosyada\", içe aktarımda \"hesaplama ayarları + N hesap kilidi alındı\" bildirimi.",
+      "• Kod temizliği: JSX metinlerindeki tırnaklar escape'e alındı, kullanılmayan import/değişkenler silindi — ESLint tamamen temiz (0 hata, 0 uyarı).",
+      "• Hakkında: \"Versiyon: 1.0.9 · 36\" + \"Sürüm Tarihi: 13122026_2212\" (Türkiye saati, ggaayyyy_hhmm).",
+    ],
+  },
+  {
+    version: "1.0.9 · 35",
+    title:
+      "Sendika aidatı görev grubuna göre: üç ayrı oran, Geliştirici Modundan kumandalı",
+    lines: [
+      "• Sendika aidatı (D32) artık tek sabit değil — görev grubuna göre üç ayrı oran: Kaptan + Baş Mk %17,34; 2. Kaptan + 2. Kaptan Üst Görev %18,45; U. Gemici + Yağcı %19,60.",
+      "• Ayarlar > Hesaplama Ayarları'na (Geliştirici Modu) \"Sendika oranları (görev grubuna göre)\" kartı eklendi: üç oran buradan değiştirilebilir; \"Hesaplama ayarlarını JSON dışa aktar\" dosyasına dahil, içe aktarımda güvene alınarak yüklenir (eski yedeklerde yeni alanlar eksikse varsayılanlar devreye girer).",
+      "• Hesap yolları görevi takip ediyor: aylık maaş hesapları (ay görevi geçmişten çözülür), yükselme ayı karşılaştırması, dönem farkı ve enflasyon tahmin tablosunun (G31) sendika satırı her ay kendi görev grubunun oranını kullanır.",
+      "• Eski tek \"Sendika Oranı\" alanı formül ekranından kaldırıldı; hesapta yedek oran olarak korunur — görev listesi dışında kalan bir görevle hesap eski davranışla devam eder, eski veri/yedek dosyaları sorunsuz açılır.",
+      "• Hakkında: \"Versiyon: 1.0.9 · 35\" + \"Sürüm Tarihi: 13122026_2029\" (Türkiye saati, ggaayyyy_hhmm).",
+    ],
+  },
+  {
+    version: "1.0.9 · 34",
+    title:
+      "Temadan bağımsız kalan stiller temaya bağlandı: koyu temalarda doğru renkler",
+    lines: [
+      "• Görüntü denetimi: ekran ve bileşen stillerinde temadan bağımsız (sabit) renk kalmaması sağlandı — tüm renkler seçili takvim temasından (CalendarTheme) alınıyor; koyu/açık temalarda PNG rapor penceresi, ay kartları, ücret tarife formu, giriş alanları (NumberField), ay editörü sonuç kartları ve Takvim ekranı yıl adımı artık doğru renkleniyor.",
+      "• PNG kaydetme/paylaşım penceresi tamamen temaya bağlandı: önceden sabit beyaz paletle çizildiği için koyu temalarda okunmuyordu; başlık, çerçeve, önizleme ve buton artık temadan renk alıyor (kaydedilen PNG de temanın sayfa zeminini kullanır).",
+      "• Modal karartma (scrim) tek sabite bağlandı (backdropScrim): PNG ve PDF pencerelerinde farklı iki yarı saydam siyah (0,45 / 0,46) vardı — tutarlılık için tek token; scrim bilinçli olarak temadan bağımsız kalmıştır (koyu karartma her temada içeriği ön plana çıkarır).",
+      "• Ölü stil temizliği: inline tema renkleriyle zaten geçersiz kılınmış ama sabit stil bloklarında duran eski hex/palet değerleri kaldırıldı (ui.tsx, index, payroll, month-card, color-field, rate-editor, number-field, month-editor, yillik takvim) — tek doğruluk kaynağı tema.",
+      "• Bilinçli olarak sabit kalan renkler: Hazır temalar önizleme çipleri (temaların kendi renkleri), renk seçicinin hazır paleti, rüzgar haritası hız renk skalası ve harita HTML'i (tema vurgusu zaten dinamik), kart gölge renkleri.",
+      "• Hakkında: \"Versiyon: 1.0.9 · 34\" + \"Sürüm Tarihi: 13122026_1959\" (Türkiye saati, ggaayyyy_hhmm).",
+    ],
+  },
+  {
+    version: "1.0.9 · 33",
+    title:
+      "Tazminat değişkenleri Hesaplama Ayarları'nda düzenlenebilir + JSON dışa/içe aktarım",
+    lines: [
+      "• Ayarlar > Hesaplama Ayarları'na (Geliştirici Modu) \"Tazminat değişkenleri\" bölümü eklendi: Günlük Yevmiye (%17,646), Sosyal (%18,711), İaşe (%15), Kıdem (%19), Makam (%18,711) ve Damga Vergisi (%0,759) — Maaş > Tazminat (Kıdem) hesabında kullanılan brüt katsayılar artık buradan yazılabiliyor.",
+      "• Yazılan değer bütün Tazminat hesaplarına anında yansır (Tazminat paneli ve Maaş üst özet kartları aynı hesabı kullanır); alan boş/bozuk ya da 0'dan küçük-eşit yazılırsa yerleşik değer korunur.",
+      "• \"Hesaplama ayarlarını JSON dışa aktar\" butonu (Hesaplama Ayarları kartının sonunda) Tazminat değişkenleri dahil bütün hesaplama ayarlarını tek JSON dosyasına yazar: VardiyaCep_HesapAyarlari_GGAAYYYY_HHMM.json.",
+      "• Geri yükleme tek butonla: Ayarlar > Veri yönetimi > \"Veri dosyası seç (JSON / TXT)\" hesap ayarları dosyasını otomatik tanır ve uygular; tam yedek, payroll-data.json ve kayıt yedeği davranışları değişmedi.",
+      "• Eski veri/yedek dosyalarında Tazminat alanları yoksa hesap yerleşik katsayılarla birebir aynı çalışır; kıdem tazminatı tavanı önceki gibi Maaş > Tazminat panelinden girilir.",
+    ],
+  },
+  {
+    version: "1.0.9 · 32",
+    title:
+      "Kayıtlı yılların ücretleri düzenlenebilir + Kayıtlar yıl bazlı ve seçilebilir PDF + yıllık takvim",
+    lines: [
+      "• Ayarlar > Ücret Tarifeleri > Kayıtlı yılların ücretleri'nde her yıl için \"Düzenle\" butonu eklendi: Lisans, Önlisans ve Lise yevmiyeleri ile Kıdem, İaşe, Sosyal ve Makam ücretleri yıl ve dönem bazında düzeltilebilir; yanlış yazılmış değerler artık düzeltilebilir.",
+      "• Düzenleme modunda görev × mezuniyet tablosu ve sabit kalemler (Kıdem/gün, İaşe/gün, Sosyal/ay, Makam/ay) düzenlenebilir alanlarla gösterilir; boş bırakılan hücreler değişmez ve tarife çözümündeki \"bir önceki dönemden al\" davranışı bozulmaz.",
+      "• Kaydedilen düzeltmeler etkin ücret verisine yazılır ve bütün maaş hesaplarına (aylık, dönem, fark, enflasyon, tazminat) anında yansır; düzeltilen yılların başlığında \"düzeltilmiş\" rozeti görünür.",
+      "• Düzeltilmiş ücret verisi \"Verileri dışa aktar\" yedeğine dahildir; \"Veri yönetimi > Yerleşik veriye dön\" tüm düzeltmeleri geri alır.",
+      "• Güncelleme kontrolü hatası anlaşılır hale getirildi: sunucuya ulaşılamayan kontroller artık öneri metniyle gösteriliyor (bağlantıyı kontrol edin; Expo Go içinde OTA kontrolü çalışmaz).",
+      "• Kayıtlar sekmesi düzenlendi: Yıllık İzin Dönemleri, Ek Çalışma Kayıtları ve Notlar bölüm akordeonları münhasırdır (hepsi kapalı başlar, biri açılınca diğeri kapanır) ve içerik yıl bazlı gruplanır — ek çalışma önce yıla, sonra kaleme göre.",
+      "• PDF çıktısında içerik seçimi: PDF butonuna dokununca hangi kayıtların (izin / ek çalışma / notlar) PDF'e gireceği seçilir — hepsi ya da yalnız seçtiğiniz bölüm; seçilen bölümler PDF'te yıl başlıklarıyla genişletilmiş sıralanır.",
+      "• Gün detay ekranına \"Yıllık Takvimi\" bölümü eklendi: takvim yılının 12 ayı tek bakışta, iki sütunlu kompakt ızgarada; vardiya/bayram/izin renkleri korunur, güne dokununca o günün detayı açılır.",
+    ],
+  },
+  {
+    version: "1.0.9 · 31",
+    title: "Güncelleme - Veri yönetimi sadeleşti: tek dosyada tam yedek, tek butonla içe/dışa",
+    lines: [
+      "• Ayarlar > Veri yönetimi yeniden düzenlendi: bütün butonlar uygulama stiliyle ve net bölüm etiketleriyle sıralandı; \"Kayıtlar sekmesindeki\" ve Takvim > Diğer'deki dışa aktar butonları kaldırıldı — içe/dışa aktarım artık yalnız Veri yönetimi'nden yapılıyor.",
+      "• Tek butonla dışa aktar: etkin ücret verisi (payroll-data.json) + yıllık izin, ek çalışma kayıtları, notlar, vardiya geçmişi, görev geçmişi ve ay bazlı vardiya girişleri tek JSON dosyasında yedeklenir (VardiyaCep_Veriler_….json).",
+      "• Tek butonla içe aktar: dosya içeriği otomatik tanınır — tam yedek, eski kayıt yedeği ya da paylaşılan payroll-data.json; kayıtlar mevcut değerlerle birleştirilir (gelen günceller, olmayan eklenir, birebir aynılar atlanır), ücret verisi etkin kaynağa alınır.",
+      "• \"Yerleşik veriye dön\" ve \"Varsayılanlara Sıfırla\" açıklamaları netleştirildi; verileriniz bu iki butonda da onayınız olmadan değişmez.",
+    ],
+  },
+  {
+    version: "1.0.9 · 30",
+    title: "Hakkında > Not bölümü yerleşimi + mobil font iyileştirmesi",
+    lines: [
+      "• Hakkında bölümündeki iletişim kartı yeniden düzenlendi: başlık \"Not\" olarak sadeleşti; metin alanının altında alıcı adresi ve sürüm bilgisi açıklaması, en altta \"E-posta ile gönder\" butonu yer alıyor.",
+      "• Mail davranışı değişmedi: notunuz vardiyacep@hotmail.com'a gönderilir; konu başlığına \"VardiyaCep Versiyon: … Sürüm Tarihi: …\" otomatik yazılır, notunuzun altına da aynı sürüm bilgisi eklenir.",
+      "• Mobilde okunabilirlik artırıldı: açıklama, etiket ve Hakkında metinlerinin fontu büyütüldü (açıklama satırları 13pt, not alanı 14pt).",
+      "• Uygulama adı tüm ekranlarda \"VardiyaCep\" olarak gösteriliyor.",
+    ],
+  },
+  {
+    version: "1.0.9 · 29",
+    title: "Geliştirmeye katkıda bulunun: öneri/hata maili (Hakkında)",
+    lines: [
+      "• Ayarlar > Hakkında'ya \"Geliştirmeye katkıda bulunun\" bölümü eklendi: öneri, hata ya da görüşünüzü yazıp tek tuşla geliştiriciye e-posta olarak gönderin (vardiyacep@hotmail.com).",
+      "• Konu başlığı otomatik doldurulur: \"VardiyaCep Versiyon: … Sürüm Tarihi: …\" — hangi sürümde yazıldığı görülür.",
+      "• Yazdığınız metnin altına da aynı sürüm bilgisi not olarak eklenir; metin yazmadan doğrudan mail açmak da mümkündür.",
+      "• Cihazda e-posta uygulaması yoksa adres bir mesajla paylaşılır; mail yalnız sizin onayınızla e-posta uygulamanızdan gönderilir.",
+    ],
+  },
+  {
+    version: "1.0.9 · 28",
+    title: "Kayıtları dışa aktar + kayıt yedeği içe aktar (izin · ek çalışma · notlar)",
+    lines: [
+      "• Kayıtlar ekranına ve Takvim > Diğer'e \"Kayıtları dışa aktar (JSON)\" butonu eklendi: yıllık izinler, ek çalışma kayıtları ve notlar tek dosyada; Android'de paylaşım sayfası, web'de indirme açılır.",
+      "• Ayarlar > Veri yönetimi'ne \"Kayıt yedeği dosyası seç (JSON / TXT)\" eklendi: dışa aktarılan yedeği (JSON ya da aynı içeriği taşıyan TXT) seçip uygulama kayıtlarına birleştirir.",
+      "• İçe aktarım mevcut kayıtlarla birleştirir: gelen değerler mevcut izin/ek çalışma/not kayıtlarını günceller, olmayanları ekler; birebir aynı olanlar atlanır — sonuç sayıları buton altında listelenir.",
+      "• Bu kayıtlar payroll-data.json'da yer almaz (o dosya yalnız ücret tarifeleri, görevler, tatiller ve vardiya döngüsünü taşır); yedek dosyası cihazdan cihaza taşıma ve yedekleme için tasarlandı.",
+    ],
+  },
+  {
+    version: "1.0.9 · 27",
+    title: "Karşılaştır sekmesi: görev × vardiya maaş kıyası (geliştirici modu)",
+    lines: [
+      "• Maaş sekmesinin alt sekme satırına \"Karşılaştır\" eklendi: yalnızca Geliştirici Modu açıkken (Ad Soyad \"DeLee\") görünür.",
+      "• Tüm görevlerin 1. ve 2. vardiyada aldığı yıllık maaşları karşılaştırır: görev başına iki vardiyanın yıllık toplamı ve aradaki fark listelenir; üst kartta en yüksek yıllık toplam, en düşük ve fark görünür.",
+      "• Ay bazlı döküm tablosu eklendi: her ay, her görev ve her iki vardiya için aylık toplam (maaş + mesai + ikramiye); yatay kaydırılarak tüm sütunlar görülebilir.",
+      "• Karşılaştırma hesabında yıllık izin ve ek çalışma kayıtları hariç tutulur; bayram/arife günleri dahildir; kıdem 0 yıl varsayılır, mezuniyet profilinizden alınır; takvim sizin vardiya döngünüzle üretilir.",
+    ],
+  },
+  {
+    version: "1.0.9 · 26",
+    title: "Kayıtlar sekmesi varsayılan, Varsayılanlara Sıfırla ve gün detayı düzeltmeleri",
+    lines: [
+      "• Uygulama artık \"Kayıtlar\" sekmesiyle açılır: Hava sekmesi varsayılan gizli; Ayarlar > Takvim renkleri'nden \"Hava durumu sekmesini aç\" ile geri getirebilirsiniz.",
+      "• Veri yönetimi'ne \"Varsayılanlara Sıfırla\" eklendi: onay verdikten sonra tüm kayıtlar (vardiya girişleri, notlar, izinler, ek çalışma, tatil kayıtları, profil ve hesap ayarları, içe aktarılan veri) silinir; uygulama ilk açılıştaki durumuna döner.",
+      "• \"Yerleşik veriye dön\"ün yalnızca etkin ücret/tarife verisini sıfırladığı, kayıtları silmediği açıklama metinleriyle netleştirildi.",
+      "• Gün detayı artık yalnızca o güne ait izni gösterir: başka günleri kapsayan izin dönemleri listesi yerine \"Bu günü kapsayan yıllık izin\" satırı görünür; tüm dönemler Kayıtlar sekmesinde topludur.",
+      "• Maaş > Tazminat özetinde \"Geri kalan miktar\" başlığı \"Hesaplanan ücretler\" oldu.",
+    ],
+  },
+  {
+    version: "1.0.9 · 25",
+    title: "Gün detayı düzeltmeleri: gruplu bayramlar, akıllı Not Kaydet ve münhasır paneller",
+    lines: [
+      "• Bayram Ekle artık gruplu: \"Ramazan Bayramı\" başlığı altında Arife | 1.gün | 2.gün | 3.gün, \"Kurban Bayramı\" altında Arife | 1.gün | 2.gün | 3.gün | 4.gün butonları.",
+      "• \"Farklı bayram/arife ekle\" açılınca tüm seçenek listesi eski düzeniyle ve özel kayıt formuyla birlikte görüntülenir.",
+      "• Not Ekle'de \"Notu kaydet\" butonu kayıt sonrası gizlenir ve \"Not kaydedildi ✓\" rozeti görünür; notu değiştirmeye başladığınızda buton yeniden çıkar.",
+      "• Gün detayında aynı anda yalnızca bir panel açık: biri açılınca diğerleri kapanır (Yıllık izin, Çalışma Ekle, Bayram Ekle, Not Ekle).",
+      "• Hava sekmesi kapalıyken (Kayıtlar sekmesi devrede) Takvim > Diğer iç sekmesi gizlenir; mükerrer erişim kalmaz.",
+    ],
+  },
+  {
+    version: "1.0.9 · 24",
+    title: "Kayıtlar sekmesi, en-yeni-üstte listeler ve gün detayına dokunuş",
+    lines: [
+      "• Takvim > Diğer listeleri (Yıllık İzin Dönemleri, Ek Çalışma Kayıtları) artık en yeni tarih üstte gösterilir; Notlar zaten en yeni önceydi.",
+      "• Tarih aralığına veya tarihe dokununca o günün detayı açılır: izin dönemlerinde dönemin ilk günü, ek çalışma ve notlarda kaydın günü.",
+      "• Ayarlar > Takvim renkleri'ne \"Hava durumu kapat\" butonu eklendi: basınca ana çubuktan Hava sekmesi gizlenir ve yerine Takvim kayıtlarını gösteren \"Kayıtlar\" sekmesi gelir; butonla istediğinizde tekrar açabilirsiniz. Seçim cihazda saklanır.",
+      "• Kayıtlar sekmesinde takvim kayıtları PDF olarak da paylaşılabilir.",
+    ],
+  },
+  {
+    version: "1.0.9 · 23",
+    title: "Maaş üst özet kartları sekmeye göre değişir",
+    lines: [
+      "• Maaş sekmesindeki üst özet (büyük kart ve iki kutucuk) artık seçili alt sekmeye göre içerik gösterir.",
+      "• Dönem: 'Yıllık toplam kazanç' korunur; kutucuklarda bir önceki ve bir sonraki yılın toplam kazancı görünür.",
+      "• Maaş Farkı: büyük kartta şuanki dönem ile önceki dönem farkı; kutucuklarda şuanki dönem toplamı ve önceki dönemin toplamı.",
+      "• Enflasyon: büyük kartta Tahmini Enflasyon Farkı; kutucuklarda Mevcut Ort. Gelir ve Oranlı Ort. Gelir (ön izleme kartından üst kartlara taşındı). Enflasyon/zam oranı son girdiğiniz değer olarak kaydedilir ve her açılışta kullanılır.",
+      "• Tazminat: büyük kartta Ödenecek Toplam (E38); kutucuklarda Hesaplanan Aylık ve hesaplanan aylıktan geri kalan miktar toplamı.",
+    ],
+  },
+  {
+    version: "1.0.9 · 22",
+    title: "Tazminat: son çalışma günü seçimi ve izin hesabı düzeltmesi",
+    lines: [
+      "• Son çalışma günü artık Tazminat panelinden değiştirilebilir (Gün/Ay/Yıl); varsayılan güncel gündür ve girdiğiniz tarih sonraki hesaplamalarda saklanır, 'Bugüne dön' ile sıfırlanır.",
+      "• Kalan yıllık izin hesabı düzeltildi: artık Takvim sekmesi > Diğer görünümüyle aynı mantık kullanılır — işe başladıktan sonra her 6 aylık tamamlanan dönem için 15 gün; kullanılan izin kayıtları ve izin borcu bu tarihe göre hesaplanır.",
+      "• İzin borcu varsa karşılığı (negatif tutar) kıdem tazminatından düşülür; Hak edilen / Kullanılan / Kalan izin panelde ayrı satırlarla gösterilir.",
+      "• Makam tazminatı diğer maaş hesaplarında olduğu gibi yalnızca Kaptan ve Baş MK görevlerinde geçerlidir.",
+    ],
+  },
+  {
+    version: "1.0.9 · 21",
+    title: "Kıdem tazminatı hesabı (Tazminat sekmesi)",
+    lines: [
+      "• Maaş sekmesine 'Tazminat' sekmesi eklendi: yalnızca Kıdem Tazminatı Tavanı girilir; işe başlama, son çalışma günü, tarife değerleri ve kalan yıllık izin uygulamadaki kayıtlardan otomatik gelir.",
+      "• Formüller Excel tablosuyla birebir: brütleştirme katsayıları (yevmiye %17,646 · sosyal/makam %18,711 · iaşe %15 · kıdem zammı %19), aylık karşılık, tavan kıyası, tam yıl + artık gün payı, izin karşılığı ve damga vergisi (%0,759).",
+      "• Varsayılan tavan 2026 Temmuz–Aralık dönemi ücreti (73.729,87 TL); kullanıcı başka değer girerse sonraki hesaplamalar onu kullanır ve 'Varsayılana dön' ile geri dönebilir.",
+      "• Sekme satırı yatay kaydırılabilir: Aylık, Dönem, Maaş Farkı, Enflasyon ve Tazminat birlikte sığar.",
+    ],
+  },
+  {
+    version: "1.0.9 · 20",
+    title: "Bayram zincirleri, geliştirici düzenleme ve ay özeti",
+    lines: [
+      "• Gün detayı > Bayram Ekle: hazır seçenek seçildiği an takvime işlenir — Ramazan Bayramı arife 1 + bayram 3 gün, Kurban Bayramı arife 1 + bayram 4 gün; zincirin tamamı seçilen tarihe göre otomatik işaretlenir.",
+      "• Örnek: 'Ramazan Bayramı 2.gün' seçilirse bir önceki gün 1. gün, ondan önceki gün arife, bir sonraki gün 3. gün olarak takvimde görünür ve maaş hesaplarına yansır.",
+      "• Tatil silme güçlendirildi: payroll-data.json'dan gelen yerleşik bayram/arife günleri dahil her tatil gün detayından silinebilir; silinen gün takvimden ve maaş hesaplarından çıkar, silme kalıcıdır (veritabanına yazılır).",
+      "• Geliştirici Modu ('DeLee'): Profil ve Vardiya'daki Görev, Mezuniyet, Çalıştığı Vardiya ve İşe Başlama Tarihi düzenlenebilir; normal kullanıcılar salt-okunur görünümü görür.",
+      "• Ay detayı > Aylık toplam: o ayda yürürlükteki görev ve vardiya gösterilir; ay içinde değişim varsa iki isim ('YAĞCI + BAŞ MK') yazılır, yanında kıdem.",
+    ],
+  },
+  {
+    version: "1.0.9 · 19",
+    title: "Payroll veri dosyası içe aktarma",
+    lines: [
+      "• Ayarlar > Veri yönetimi bölümünden JSON veya JSON metni içeren TXT payroll-data.json dosyası seçilebilir.",
+      "• Ücret tarifeleri, tatiller, görevler, mezuniyetler ve vardiya döngüsü verileri doğrulanarak etkinleştirilir.",
+      "• İçe aktarılan veri cihazda saklanır; geçersiz dosyada mevcut veri korunur ve yerleşik veriye dönülebilir.",
+      "• Sürüm bilgisi 1.0.9 · 19, sürüm tarihi Türkiye saatine göre 10122026_0238 olarak güncellendi.",
+    ],
+  },
+  {
+    version: "1.0.9 · 17",
+    title: "Açılış soruları ve çift dönemli tarife",
+    lines: [
+      "• Açılış ekranında iki soru: 'Daha önce görevinizde yükselme oldu mu?' ve 'Daha önce vardiyanız değişti mi?' — her sorunun yanındaki Evet düğmesi ilgili giriş bölümünü açar.",
+      "• Görev yükselmesi için Evet, mevcut yükselme giriş menüsünü açar; vardiya için Evet, Ayarlar > Profil ve Vardiya > Vardiya Geçmişi ile aynı modelde vardiya değişim tarihi + yeni vardiya alanlarını getirir.",
+      "• Eklenen vardiya değişimleri vardiya geçmişine yazılır; maaşlar ay başındaki yürürlükteki vardiyaya göre hesaplanır.",
+      "• Maaş sekmesi > Seçili görev ve vardiya tarifesi artık yılın iki dönemini (ilk 6 ay ve son 6 ay) birlikte gösterir; güncel dönem 'şu an geçerli' ile işaretlenir.",
+    ],
+  },
+  {
+    version: "1.0.9 · 16",
+    title: "Geliştirici Modu ve Ayarlar düzenlemesi",
+    lines: [
+      "• Ayarlar düzenlendi: Profil ve Vardiya bölümünde Görev, Mezuniyet, Çalıştığı Vardiya ve İşe Başlama Tarihi artık salt-okunur; yalnız Ad Soyad ile görev/vardiya geçmişleri düzenlenebilir.",
+      "• İşe Başlangıç ve 'Güncel hesaplama yılı' kartları kaldırıldı; İşe Başlama Tarihi Profil ve Vardiya'ya taşındı (kıdem bilgisiyle).",
+      "• Geliştirici Modu: Ad Soyad 'DeLee' girildiğinde Ayarlar'ın tamamı görünür — Vardiya Döngüsü, vardiya/izin/bayram/arife renkleri, Genel renkler ve Hesaplama Ayarları. Farklı bir ad girildiğinde bu bölümler gizlenir.",
+      "• Takvim Renkleri'nde Hazır Temalar ve Vardiya Stili/gün işaretleri herkes için geçerli kalır.",
+    ],
+  },
+  {
+    version: "1.0.9 · 15",
+    title: "Yıllık izin maaşa yansıdı",
+    lines: [
+      "• Düzeltme: gün detayında girilen yıllık izin artık ay hesabına tam yansıyor — izin günleri o ayın aylık çalışma adet/gün miktarından ve aylık toplam iaşeden düşülüyor.",
+      "• Ay detayı artık izni gösteriyor: toplam izin günü, çalışmadan ve iaşeden düşen gün sayıları 'Takvim özeti'nde listelenir.",
+      "• Gün Bilgileri'ndeki değerler ham takvim değerlerini gösterir; izin kesintisi hesaplama anında uygulanır — elle girilmiş aylarda da geçerlidir.",
+      "• Geçmiş/gelecek yılların maaş görünümlerinde de izin kesintisi artık uygulanıyor.",
+    ],
+  },
+  {
+    version: "1.0.9 · 14",
+    title: "Ekran ve tema düzeltmeleri + tarih kilidi",
+    lines: [
+      "• Takvim başlığı: yıl değiştirme geri geldi — Ad Soyadın altında solda Görev · Vardiya, sağda bugünün tarihi (dokununca günün detayı).",
+      "• Ayarlar > Profil: geçmiş kayıtlarında tarih etiketleri düzeltildi (İşe Başlama Tarihi / Vardiya Değişim Tarihi).",
+      "• Hesaplama Ayarları'na 'Şu tarihe kilitle' geldi: kilitleme anındaki değerler kilit tarihinden önceki ayları kapsar, sonraki aylar yeni değerlerinizle hesaplanır; birden çok kilit eklenebilir, yalnız son kilit silinir.",
+      "• Hakkında metinleri yenilendi ve Altı Denizcilik rütbe apoleti eklendi; Versiyon: 1.0.9 · 14, Sürüm Tarihi: 09122026_1654.",
+      "• Hazır temaların sıralaması değişti (Koyu · Gece başa aldı) ve açıklaması güncellendi.",
+    ],
+  },
+  {
+    version: "1.0.9 · 13",
+    title: "PDF çıktısı ve Hesaplama Ayarları",
+    lines: [
+      "• Takvim > Diğer: TXT düğmesi PDF'e çevrildi — yıllık izin dönemleri, ek çalışma kayıtları ve notlar düzenli bir PDF belgesi olarak paylaşılır/indirilir.",
+      "• Ayarlar > Hesaplama Ayarları: maaş formülündeki değişkenler (D0, D1, D2, D3, sendika oranı, mesai ve bayram/arife çarpanları, G. Marmara, tersane ve vardiya dışı çarpanları) artık bu karttan düzenlenebilir.",
+      "• Top. Günlük Çalışma otomatik türetilir (Günlük Çalışma + Günlük Mesai); 'Varsayılanlara sıfırla' düğmesi tüm değerleri geri yükler.",
+      "• Dikkat: girdiğiniz değerler maaş hesaplamalarını doğrudan etkiler; formül varsayılanları bugüne kadarki değerlerdir.",
+    ],
+  },
+  {
+    version: "1.0.9 · 12",
+    title: "Ekran düzeltmeleri",
+    lines: [
+      "• Takvim araç çubuğu: PNG düğmesi artık yalnızca Yıllık Takvim'de; Güncel ay'da düğme gizlenir.",
+      "• Takvim > Diğer: yeni TXT düğmesi — yıllık izin dönemleri, ek çalışma kayıtları ve notları metin belgesi olarak indirir veya paylaşır.",
+      "• Ek çalışma alanlarına birim rozetleri geldi: fazla mesai ve rapor (gün/saat), G. Marmara ve tersane (defa), vardiya dışı bayram/arife (gün/saat) — hem gün detayında hem ay detayında.",
+      "• Takvim başlığı sadeleşti: solda Görev · Vardiya, sağda bugünün tarihi — tarihe dokununca günün detayı açılır.",
+      "• Maaş sekmesindeki Aylık / Dönem / Maaş farkı / Enflasyon düğmeleri ortalandı.",
+    ],
+  },
+  {
+    version: "1.0.9",
+    title: "VardiyaCep ile tanışın",
+    lines: [
+      "VardiyaCep; vardiyalı denizcilik personelinin günlük işini tek yerde toplayan, hobi amaçlı geliştirilen kişisel bir uygulamadır.",
+      "• Takvim: 1./2. vardiya döngünüzü otomatik kurar; yıllık izin, bayram, not ve ek çalışma kayıtlarını işaretler; takvimi PNG olarak paylaşabilirsiniz.",
+      "• Maaş: ücret tarifeleriyle aylık ve yıllık hesap, kıdem ve ikramiye, dönem farkları, enflasyon zammı simülasyonu ve özel tarife tanımlama.",
+      "• Gün detayı: yıllık izin, fazla mesai, rapor, G. Marmara ve tersane kayıtları — hesaplamalara otomatik yansır.",
+      "• Takvim > Diğer: yıllık izin hak/kullanım/kalan özeti, ek çalışma kayıtları ve not arşivi.",
+      "• Hava: konum bazlı tahmin, uydu haritası, saatlik bilgi çubuğu ve rüzgâr katmanı.",
+      "• Ayarlar: tema ve renk düzenleme, işaret stilleri, özel tarife yönetimi ve OTA güncelleme kontrolü.",
+    ]
+  }

@@ -1,0 +1,802 @@
+{
+  "baslangic": "1900-01-11",
+  "vrd1": 6,
+  "vrd2": 6,
+  "tatiller": [
+    {
+      "date": "2025-06-05",
+      "type": "arife",
+      "label": "Kurban Bayramı Arifesi"
+    },
+    {
+      "date": "2025-06-06",
+      "type": "bayram",
+      "label": "Kurban Bayramı 1.gün"
+    },
+    {
+      "date": "2025-06-07",
+      "type": "bayram",
+      "label": "Kurban Bayramı 2.gün"
+    },
+    {
+      "date": "2025-06-08",
+      "type": "bayram",
+      "label": "Kurban Bayramı 3.gün"
+    },
+    {
+      "date": "2025-06-09",
+      "type": "bayram",
+      "label": "Kurban Bayramı 4.gün"
+    },
+    {
+      "date": "2025-03-29",
+      "type": "arife",
+      "label": "Ramazan Bayramı Arifesi"
+    },
+    {
+      "date": "2025-03-30",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 1.gün"
+    },
+    {
+      "date": "2025-03-31",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 2.gün"
+    },
+    {
+      "date": "2025-04-01",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 3.gün"
+    },
+    {
+      "date": "2026-05-26",
+      "type": "arife",
+      "label": "Kurban Bayramı Arifesi"
+    },
+    {
+      "date": "2026-05-27",
+      "type": "bayram",
+      "label": "Kurban Bayramı 1.gün"
+    },
+    {
+      "date": "2026-05-28",
+      "type": "bayram",
+      "label": "Kurban Bayramı 2.gün"
+    },
+    {
+      "date": "2026-05-29",
+      "type": "bayram",
+      "label": "Kurban Bayramı 3.gün"
+    },
+    {
+      "date": "2026-05-30",
+      "type": "bayram",
+      "label": "Kurban Bayramı 4.gün"
+    },
+    {
+      "date": "2026-03-19",
+      "type": "arife",
+      "label": "Ramazan Bayramı Arifesi"
+    },
+    {
+      "date": "2026-03-20",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 1.gün"
+    },
+    {
+      "date": "2026-03-21",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 2.gün"
+    },
+    {
+      "date": "2026-03-22",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 3.gün"
+    },
+    {
+      "date": "2027-03-08",
+      "type": "arife",
+      "label": "Ramazan Bayramı Arifesi"
+    },
+    {
+      "date": "2027-03-09",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 1.gün"
+    },
+    {
+      "date": "2027-03-10",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 2.gün"
+    },
+    {
+      "date": "2027-03-11",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 3.gün"
+    },
+    {
+      "date": "2027-05-15",
+      "type": "arife",
+      "label": "Kurban Bayramı Arifesi"
+    },
+    {
+      "date": "2027-05-16",
+      "type": "bayram",
+      "label": "Kurban Bayramı 1.gün"
+    },
+    {
+      "date": "2027-05-17",
+      "type": "bayram",
+      "label": "Kurban Bayramı 2.gün"
+    },
+    {
+      "date": "2027-05-18",
+      "type": "bayram",
+      "label": "Kurban Bayramı 3.gün"
+    },
+    {
+      "date": "2027-05-19",
+      "type": "bayram",
+      "label": "Kurban Bayramı 4.gün"
+    },
+    {
+      "date": "2028-05-04",
+      "type": "arife",
+      "label": "Kurban Bayramı Arifesi"
+    },
+    {
+      "date": "2028-05-05",
+      "type": "bayram",
+      "label": "Kurban Bayramı 1.gün"
+    },
+    {
+      "date": "2028-05-06",
+      "type": "bayram",
+      "label": "Kurban Bayramı 2.gün"
+    },
+    {
+      "date": "2028-05-07",
+      "type": "bayram",
+      "label": "Kurban Bayramı 3.gün"
+    },
+    {
+      "date": "2028-05-08",
+      "type": "bayram",
+      "label": "Kurban Bayramı 4.gün"
+    },
+    {
+      "date": "2028-02-25",
+      "type": "arife",
+      "label": "Ramazan Bayramı Arifesi"
+    },
+    {
+      "date": "2028-02-26",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 1.gün"
+    },
+    {
+      "date": "2028-02-27",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 2.gün"
+    },
+    {
+      "date": "2028-02-28",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 3.gün"
+    },
+    {
+      "date": "2029-02-13",
+      "type": "arife",
+      "label": "Ramazan Bayramı Arifesi"
+    },
+    {
+      "date": "2029-02-14",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 1.gün"
+    },
+    {
+      "date": "2029-02-15",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 2.gün"
+    },
+    {
+      "date": "2029-02-16",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 3.gün"
+    },
+    {
+      "date": "2029-04-23",
+      "type": "arife",
+      "label": "Kurban Bayramı Arifesi"
+    },
+    {
+      "date": "2029-04-24",
+      "type": "bayram",
+      "label": "Kurban Bayramı 1.gün"
+    },
+    {
+      "date": "2029-04-25",
+      "type": "bayram",
+      "label": "Kurban Bayramı 2.gün"
+    },
+    {
+      "date": "2029-04-26",
+      "type": "bayram",
+      "label": "Kurban Bayramı 3.gün"
+    },
+    {
+      "date": "2029-04-27",
+      "type": "bayram",
+      "label": "Kurban Bayramı 4.gün"
+    },
+    {
+      "date": "2030-04-12",
+      "type": "arife",
+      "label": "Kurban Bayramı Arifesi"
+    },
+    {
+      "date": "2030-04-13",
+      "type": "bayram",
+      "label": "Kurban Bayramı 1.gün"
+    },
+    {
+      "date": "2030-04-14",
+      "type": "bayram",
+      "label": "Kurban Bayramı 2.gün"
+    },
+    {
+      "date": "2030-04-15",
+      "type": "bayram",
+      "label": "Kurban Bayramı 3.gün"
+    },
+    {
+      "date": "2030-04-16",
+      "type": "bayram",
+      "label": "Kurban Bayramı 4.gün"
+    },
+    {
+      "date": "2030-02-03",
+      "type": "arife",
+      "label": "Ramazan Bayramı Arifesi"
+    },
+    {
+      "date": "2030-02-04",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 1.gün"
+    },
+    {
+      "date": "2030-02-05",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 2.gün"
+    },
+    {
+      "date": "2030-02-06",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 3.gün"
+    },
+    {
+      "date": "2031-01-23",
+      "type": "arife",
+      "label": "Ramazan Bayramı Arifesi"
+    },
+    {
+      "date": "2031-01-24",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 1.gün"
+    },
+    {
+      "date": "2031-01-25",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 2.gün"
+    },
+    {
+      "date": "2031-01-26",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 3.gün"
+    },
+    {
+      "date": "2031-04-01",
+      "type": "arife",
+      "label": "Kurban Bayramı Arifesi"
+    },
+    {
+      "date": "2031-04-02",
+      "type": "bayram",
+      "label": "Kurban Bayramı 1.gün"
+    },
+    {
+      "date": "2031-04-03",
+      "type": "bayram",
+      "label": "Kurban Bayramı 2.gün"
+    },
+    {
+      "date": "2031-04-04",
+      "type": "bayram",
+      "label": "Kurban Bayramı 3.gün"
+    },
+    {
+      "date": "2031-04-05",
+      "type": "bayram",
+      "label": "Kurban Bayramı 4.gün"
+    },
+    {
+      "date": "2032-03-21",
+      "type": "arife",
+      "label": "Kurban Bayramı Arifesi"
+    },
+    {
+      "date": "2032-03-22",
+      "type": "bayram",
+      "label": "Kurban Bayramı 1.gün"
+    },
+    {
+      "date": "2032-03-23",
+      "type": "bayram",
+      "label": "Kurban Bayramı 2.gün"
+    },
+    {
+      "date": "2032-03-24",
+      "type": "bayram",
+      "label": "Kurban Bayramı 3.gün"
+    },
+    {
+      "date": "2032-03-25",
+      "type": "bayram",
+      "label": "Kurban Bayramı 4.gün"
+    },
+    {
+      "date": "2032-01-13",
+      "type": "arife",
+      "label": "Ramazan Bayramı Arifesi"
+    },
+    {
+      "date": "2032-01-14",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 1.gün"
+    },
+    {
+      "date": "2032-01-15",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 2.gün"
+    },
+    {
+      "date": "2032-01-16",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 3.gün"
+    },
+    {
+      "date": "2033-01-01",
+      "type": "arife",
+      "label": "Ramazan Bayramı Arifesi"
+    },
+    {
+      "date": "2033-01-02",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 1.gün"
+    },
+    {
+      "date": "2033-01-03",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 2.gün"
+    },
+    {
+      "date": "2033-01-04",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 3.gün"
+    },
+    {
+      "date": "2033-03-10",
+      "type": "arife",
+      "label": "Kurban Bayramı Arifesi"
+    },
+    {
+      "date": "2033-03-11",
+      "type": "bayram",
+      "label": "Kurban Bayramı 1.gün"
+    },
+    {
+      "date": "2033-03-12",
+      "type": "bayram",
+      "label": "Kurban Bayramı 2.gün"
+    },
+    {
+      "date": "2033-03-13",
+      "type": "bayram",
+      "label": "Kurban Bayramı 3.gün"
+    },
+    {
+      "date": "2033-03-14",
+      "type": "bayram",
+      "label": "Kurban Bayramı 4.gün"
+    },
+    {
+      "date": "2033-12-22",
+      "type": "arife",
+      "label": "Ramazan Bayramı Arifesi"
+    },
+    {
+      "date": "2033-12-23",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 1.gün"
+    },
+    {
+      "date": "2033-12-24",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 2.gün"
+    },
+    {
+      "date": "2033-12-25",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 3.gün"
+    },
+    {
+      "date": "2034-02-28",
+      "type": "arife",
+      "label": "Kurban Bayramı Arifesi"
+    },
+    {
+      "date": "2034-03-01",
+      "type": "bayram",
+      "label": "Kurban Bayramı 1.gün"
+    },
+    {
+      "date": "2034-03-02",
+      "type": "bayram",
+      "label": "Kurban Bayramı 2.gün"
+    },
+    {
+      "date": "2034-03-03",
+      "type": "bayram",
+      "label": "Kurban Bayramı 3.gün"
+    },
+    {
+      "date": "2034-03-04",
+      "type": "bayram",
+      "label": "Kurban Bayramı 4.gün"
+    },
+    {
+      "date": "2034-12-11",
+      "type": "arife",
+      "label": "Ramazan Bayramı Arifesi"
+    },
+    {
+      "date": "2034-12-12",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 1.gün"
+    },
+    {
+      "date": "2034-12-13",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 2.gün"
+    },
+    {
+      "date": "2034-12-14",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 3.gün"
+    },
+    {
+      "date": "2035-11-30",
+      "type": "arife",
+      "label": "Ramazan Bayramı Arifesi"
+    },
+    {
+      "date": "2035-12-01",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 1.gün"
+    },
+    {
+      "date": "2035-12-02",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 2.gün"
+    },
+    {
+      "date": "2035-12-03",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 3.gün"
+    },
+    {
+      "date": "2035-02-17",
+      "type": "arife",
+      "label": "Kurban Bayramı Arifesi"
+    },
+    {
+      "date": "2035-02-18",
+      "type": "bayram",
+      "label": "Kurban Bayramı 1.gün"
+    },
+    {
+      "date": "2035-02-19",
+      "type": "bayram",
+      "label": "Kurban Bayramı 2.gün"
+    },
+    {
+      "date": "2035-02-20",
+      "type": "bayram",
+      "label": "Kurban Bayramı 3.gün"
+    },
+    {
+      "date": "2035-02-21",
+      "type": "bayram",
+      "label": "Kurban Bayramı 4.gün"
+    },
+    {
+      "date": "2033-12-22",
+      "type": "arife",
+      "label": "Ramazan Bayramı Arifesi"
+    },
+    {
+      "date": "2033-12-23",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 1.gün"
+    },
+    {
+      "date": "2033-12-24",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 2.gün"
+    },
+    {
+      "date": "2033-12-25",
+      "type": "bayram",
+      "label": "Ramazan Bayramı 3.gün"
+    }
+  ],
+  "millibayramlar": {
+    "Yılbaşı": "01.01",
+    "Ulusal Egemenlik ve Çocuk Bayramı": "23.04",
+    "İşçi Bayramı": "01.05",
+    "Atatürk’ü Anma,Gençlik ve Spor Bayramı": "19.05",
+    "Demokrasi ve Milli Birlik Günü": "15.07",
+    "Zafer Bayramı": "30.08",
+    "Cumhuriyet Bayramı Arifesi": "28.10",
+    "Cumhuriyet Bayramı": "29.10"
+  },
+  "dinibayramlar": [
+    "Ramazan Bayramı Arifesi",
+    "Ramazan Bayramı 1.gün",
+    "Ramazan Bayramı 2.gün",
+    "Ramazan Bayramı 3.gün",
+    "Kurban Bayramı Arifesi",
+    "Kurban Bayramı 1.gün",
+    "Kurban Bayramı 2.gün",
+    "Kurban Bayramı 3.gün",
+    "Kurban Bayramı 4.gün"
+  ],
+  "mezuniyet": [
+    "LİSANS",
+    "ÖNLİSANS",
+    "LİSE"
+  ],
+  "gorevler": [
+    "KAPTAN",
+    "BAŞ MK",
+    "2.KAPTAN",
+    "2.KAPTAN ÜST GÖREV",
+    "U.GEMİCİ",
+    "YAĞCI"
+  ],
+  "Gunluk_yevmiye": {
+    "2023": {
+      "son6": {
+        "KAPTAN": {
+          "LİSANS": 646.48,
+          "ÖNLİSANS": 644.41,
+          "LİSE": 642.35
+        },
+        "BAŞ MK": {
+          "LİSANS": 646.48,
+          "ÖNLİSANS": 644.41,
+          "LİSE": 642.35
+        }
+      }
+    },
+    "2024": {
+      "ilk6": {
+        "KAPTAN": {
+          "LİSANS": 889.36,
+          "ÖNLİSANS": 886.51,
+          "LİSE": 883.68
+        },
+        "BAŞ MK": {
+          "LİSANS": 889.36,
+          "ÖNLİSANS": 886.51,
+          "LİSE": 883.68
+        },
+        "2.KAPTAN": {
+          "LİSANS": 794.18,
+          "ÖNLİSANS": 792.53,
+          "LİSE": 790.89
+        },
+        "2.KAPTAN ÜST GÖREV": {
+          "LİSANS": 695.32,
+          "ÖNLİSANS": 693.67,
+          "LİSE": 692.03
+        },
+        "U.GEMİCİ": {
+          "LİSANS": 596.46,
+          "ÖNLİSANS": 594.81,
+          "LİSE": 593.16
+        },
+        "YAĞCI": {
+          "LİSANS": 596.46,
+          "ÖNLİSANS": 594.81,
+          "LİSE": 593.16
+        }
+      },
+      "son6": {
+        "KAPTAN": {
+          "LİSANS": 1109.3,
+          "ÖNLİSANS": 1105.75,
+          "LİSE": 1102.22
+        },
+        "BAŞ MK": {
+          "LİSANS": 1109.3,
+          "ÖNLİSANS": 1105.75,
+          "LİSE": 1102.22
+        },
+        "2.KAPTAN": {
+          "LİSANS": 990.58,
+          "ÖNLİSANS": 988.52,
+          "LİSE": 986.48
+        }
+      }
+    },
+    "2025": {
+      "ilk6": {
+        "KAPTAN": {
+          "LİSANS": 1641.24,
+          "ÖNLİSANS": 1635.97,
+          "LİSE": 1630.75
+        },
+        "BAŞ MK": {
+          "LİSANS": 1641.24,
+          "ÖNLİSANS": 1635.97,
+          "LİSE": 1630.75
+        },
+        "2.KAPTAN": {
+          "LİSANS": 1421.89,
+          "ÖNLİSANS": 1418.93,
+          "LİSE": 1416
+        }
+      },
+      "son6": {
+        "KAPTAN": {
+          "LİSANS": 1772.54,
+          "ÖNLİSANS": 1766.84,
+          "LİSE": 1761.21
+        },
+        "BAŞ MK": {
+          "LİSANS": 1772.54,
+          "ÖNLİSANS": 1766.84,
+          "LİSE": 1761.21
+        },
+        "2.KAPTAN": {
+          "LİSANS": 1535.64,
+          "ÖNLİSANS": 1532.44,
+          "LİSE": 1529.28
+        }
+      }
+    },
+    "2026": {
+      "ilk6": {
+        "KAPTAN": {
+          "LİSANS": 2320.08,
+          "ÖNLİSANS": 2312.63,
+          "LİSE": 2305.25
+        },
+        "BAŞ MK": {
+          "LİSANS": 2320.08,
+          "ÖNLİSANS": 2312.63,
+          "LİSE": 2305.25
+        },
+        "2.KAPTAN": {
+          "LİSANS": 2010,
+          "ÖNLİSANS": 2005.82,
+          "LİSE": 2001.67
+        },
+        "YAĞCI": {
+          "LİSANS": 1466.66,
+          "ÖNLİSANS": 1462.62,
+          "LİSE": 1458.56
+        },
+        "U.GEMİCİ": {
+          "LİSANS": 1466.66,
+          "ÖNLİSANS": 1462.62,
+          "LİSE": 1458.56
+        }
+      },
+      "son6": {
+        "KAPTAN": {
+          "LİSANS": 2366.48,
+          "ÖNLİSANS": 2358.88,
+          "LİSE": 2351.36
+        },
+        "BAŞ MK": {
+          "LİSANS": 2366.48,
+          "ÖNLİSANS": 2358.88,
+          "LİSE": 2351.36
+        },
+        "2.KAPTAN": {
+          "LİSANS": 2050.2,
+          "ÖNLİSANS": 2045.93,
+          "LİSE": 2041.7
+        },
+        "2.KAPTAN ÜST GÖREV": {
+          "LİSANS": 1773.11,
+          "ÖNLİSANS": 1768.89,
+          "LİSE": 1764.72
+        },
+        "U.GEMİCİ": {
+          "LİSANS": 1495.99,
+          "ÖNLİSANS": 1491.87,
+          "LİSE": 1487.73
+        },
+        "YAĞCI": {
+          "LİSANS": 1495.99,
+          "ÖNLİSANS": 1491.87,
+          "LİSE": 1487.73
+        }
+      }
+    }
+  },
+  "sabitler": {
+    "2023": {
+      "son6": {
+        "MAKAM": 494,
+        "SOSYAL": 2383.95
+      }
+    },
+    "2024": {
+      "ilk6": {
+        "KIDEM": 0.45,
+        "İAŞE": 230,
+        "SOSYAL": 2383.95,
+        "MAKAM": 494
+      },
+      "son6": {
+        "KIDEM": 0.52,
+        "İAŞE": 230,
+        "SOSYAL": 2973.5,
+        "MAKAM": 494
+      }
+    },
+    "2025": {
+      "ilk6": {
+        "KIDEM": 0.57,
+        "İAŞE": 230,
+        "SOSYAL": 3716.89,
+        "MAKAM": 2965
+      },
+      "son6": {
+        "KIDEM": 0.82,
+        "İAŞE": 325,
+        "SOSYAL": 3716.89,
+        "MAKAM": 2965
+      }
+    },
+    "2026": {
+      "ilk6": {
+        "MAKAM": 3706.25,
+        "KIDEM": 0.82,
+        "İAŞE": 430,
+        "SOSYAL": 4646.11
+      },
+      "son6": {
+        "KIDEM": 1,
+        "İAŞE": 430,
+        "SOSYAL": 4646.11,
+        "MAKAM": 3706.25
+      }
+    }
+  },
+  "dosyaTuru": "vardiyacep-tam-yedek",
+  "kayitlar": {
+    "uygulama": "VardiyaCep",
+    "tur": "kayitlar",
+    "surum": "1.0.9 · 42",
+    "olusturma": "",
+    "yillikIzinler": [],
+    "ekCalisma": [],
+    "notlar": [],
+    "vardiyaGecmisi": [],
+    "gorevGecmisi": []
+  }
+}
