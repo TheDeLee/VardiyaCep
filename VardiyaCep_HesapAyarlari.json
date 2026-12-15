@@ -6,7 +6,7 @@
     "D0": 30,
     "D1": 26,
     "D2": 8,
-    "D3": 6,
+    "D3": 7,
     "DsendikaOrani": 18,
     "DSendikaKaptan": 17.34,
     "DSendikaIkinci": 18.45,
@@ -25,6 +25,33 @@
     "TZmakam": 18.711,
     "TZdamga": 0.759
   },
-  "hesapKilitleri": [],
-  "tarih": "2026-12-15T15:18:36.517Z"
+  "hesapKilitleri": [
+    {
+      "tarih": "2026-01-01",
+      "degerler": {
+        "D0": 30,
+        "D1": 26,
+        "D2": 8,
+        "D3": 7,
+        "DsendikaOrani": 18,
+        "DSendikaKaptan": 17.34,
+        "DSendikaIkinci": 18.45,
+        "DSendikaGuncu": 19.6,
+        "DMesaiCarpan": 1.3,
+        "DBayram": 2,
+        "DArife": 2,
+        "DGMarGit": 2,
+        "DGMarGel": 1,
+        "DTersane": 3,
+        "DVarHaric": 1,
+        "TZyevmiye": 17.646,
+        "TZsosyal": 18.711,
+        "TZiase": 15,
+        "TZkidem": 19,
+        "TZmakam": 18.711,
+        "TZdamga": 0.759
+      }
+    }
+  ],
+  "tarih": "2026-12-15T20:16:59.123Z"
 }
