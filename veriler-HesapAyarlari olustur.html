@@ -1,0 +1,2070 @@
+<html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VardiyaCep Veri Merkezi</title>
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%235b67f1%22/&gt;&lt;text x=%2232%22 y=%2244%22 text-anchor=%22middle%22 font-size=%2238%22 fill=%22white%22 font-family=%22Arial%22 font-weight=%22700%22&gt;V&lt;/text&gt;&lt;/svg&gt;">
+  <style>
+:root {
+    --bg: #f4f6fa;
+    --panel: #ffffff;
+    --text: #172033;
+    --muted: #7e8899;
+    --line: #e8ecf2;
+    --nav: #192334;
+    --nav-muted: #98a3b4;
+    --primary: #5b67f1;
+    --primary-soft: #eef0ff;
+    --green: #21b56e;
+    --orange: #f5a623;
+    --purple: #8a64e8;
+    --shadow: 0 8px 28px rgba(27, 39, 71, .06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 238px;
+    background: var(--nav);
+    color: #fff;
+    padding: 26px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    z-index: 20;
+    transition: transform .25s;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 10px 29px;
+}
+
+.brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#707cff,#5362e9);
+    font-family: Manrope;
+    font-size: 20px;
+    box-shadow: 0 8px 18px rgba(91,103,241,.28);
+}
+
+.brand strong, .brand span {
+    display: block;
+}
+
+.brand strong {
+    font-family: Manrope;
+    font-size: 15px;
+}
+
+.brand span {
+    color: var(--nav-muted);
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.nav {
+    display: grid;
+    gap: 5px;
+}
+
+.nav-item {
+    border: 0;
+    color: var(--nav-muted);
+    background: transparent;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 13px;
+    text-align: left;
+    transition: .18s;
+}
+
+.nav-item:hover {
+    color: #fff;
+    background: rgba(255,255,255,.05);
+}
+
+.nav-item.active {
+    color: #fff;
+    background: linear-gradient(90deg,rgba(91,103,241,.95),rgba(91,103,241,.72));
+    box-shadow: 0 8px 20px rgba(35,47,160,.18);
+}
+
+.nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.nav-item b {
+    margin-left: auto;
+    min-width: 25px;
+    height: 21px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.1);
+    font-size: 10px;
+}
+
+.nav-item.active b {
+    background: rgba(255,255,255,.18);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 8px 0;
+    border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.sync-state {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--nav-muted);
+    font-size: 11px;
+}
+
+.sync-state i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #45d093;
+    box-shadow: 0 0 0 4px rgba(69,208,147,.1);
+}
+
+.icon-btn {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 9px;
+    color: #dce1ea;
+    background: rgba(255,255,255,.04);
+}
+
+main {
+    margin-left: 238px;
+    min-height: 100vh;
+}
+
+.topbar {
+    height: 72px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    padding: 0 38px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.search {
+    width: 300px;
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    color: var(--muted);
+    background: #fafbfc;
+}
+
+.search input {
+    border: 0;
+    outline: 0;
+    background: transparent;
+    width: 100%;
+    color: var(--text);
+}
+
+.top-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    height: 40px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    padding: 0 14px;
+    background: #fff;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.btn.primary {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 7px 16px rgba(91,103,241,.16);
+}
+
+.btn.ghost {
+    background: #fff;
+}
+
+.menu-btn {
+    display: none;
+    border: 0;
+    background: transparent;
+    font-size: 21px;
+    margin-right: 12px;
+}
+
+.content {
+    padding: 30px 38px 50px;
+    max-width: 1500px;
+}
+
+.view {
+    display: none;
+}
+
+.view.active {
+    display: block;
+    animation: enter .25s ease;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.page-heading {
+    height: 58px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.eyebrow, .panel-heading p {
+    margin: 0 0 4px;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+h1 {
+    margin: 0;
+    font-family: Manrope;
+    font-size: 27px;
+    letter-spacing: -.7px;
+}
+
+.update-badge {
+    text-align: right;
+    border-left: 3px solid var(--primary);
+    padding: 2px 0 2px 12px;
+}
+
+.update-badge span, .update-badge strong {
+    display: block;
+}
+
+.update-badge span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.update-badge strong {
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.stat-card {
+    height: 102px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+}
+
+.stat-icon.blue {
+    background: #edf1ff;
+    color: #5b67f1;
+}
+
+.stat-icon.purple {
+    background: #f3efff;
+    color: #8a64e8;
+}
+
+.stat-icon.green {
+    background: #eaf8f1;
+    color: #21a866;
+}
+
+.stat-icon.orange {
+    background: #fff4df;
+    color: #e69a22;
+}
+
+.stat-card span, .stat-card strong {
+    display: block;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-card strong {
+    font-family: Manrope;
+    font-size: 24px;
+    margin-top: 3px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.bottom-grid {
+    grid-template-columns: 1fr 1fr;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+}
+
+.panel-heading {
+    height: 69px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.panel-heading h2 {
+    margin: 0;
+    font-family: Manrope;
+    font-size: 15px;
+}
+
+.text-btn {
+    border: 0;
+    background: transparent;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.holiday-list {
+    padding: 4px 20px 12px;
+}
+
+.holiday-row {
+    display: grid;
+    grid-template-columns: 52px 1fr auto;
+    align-items: center;
+    min-height: 62px;
+    border-bottom: 1px solid var(--line);
+}
+
+.holiday-row:last-child {
+    border-bottom: 0;
+}
+
+.date-box {
+    width: 39px;
+    height: 42px;
+    border-radius: 9px;
+    background: #f5f7fb;
+    display: grid;
+    place-content: center;
+    text-align: center;
+}
+
+.date-box strong {
+    font-size: 15px;
+    line-height: 16px;
+}
+
+.date-box span {
+    color: var(--muted);
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+.holiday-name strong, .holiday-name span {
+    display: block;
+}
+
+.holiday-name strong {
+    font-size: 12px;
+}
+
+.holiday-name span {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.pill {
+    height: 24px;
+    border-radius: 12px;
+    padding: 0 9px;
+    display: inline-grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.pill.arife {
+    background: #fff2dc;
+    color: #bf7c12;
+}
+
+.pill.bayram {
+    background: #ecf8f1;
+    color: #288d5c;
+}
+
+.year-chart {
+    height: 244px;
+    display: flex;
+    align-items: flex-end;
+    gap: 11px;
+    padding: 27px 20px 24px;
+}
+
+.year-bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    height: 100%;
+    justify-content: flex-end;
+}
+
+.bar-track {
+    width: 100%;
+    max-width: 36px;
+    height: 155px;
+    background: #f1f3f8;
+    border-radius: 7px 7px 3px 3px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.bar-fill {
+    width: 100%;
+    background: linear-gradient(180deg,#7a84f7,#5966ed);
+    border-radius: 7px 7px 3px 3px;
+}
+
+.year-bar span {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.mini-settings {
+    padding: 14px 20px 18px;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+}
+
+.mini-setting {
+    background: #f8f9fc;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.mini-setting span {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.mini-setting strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+.file-info {
+    padding: 13px 20px;
+}
+
+.file-row {
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+}
+
+.file-row:last-child {
+    border: 0;
+}
+
+.file-row span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.file-row strong {
+    font-size: 11px;
+}
+
+.toolbar {
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 6px;
+}
+
+.filter-tabs button {
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--muted);
+    padding: 0 12px;
+    font-size: 11px;
+}
+
+.filter-tabs button.active {
+    background: var(--primary-soft);
+    border-color: #d9ddff;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.table-search {
+    width: 220px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    padding: 0 11px;
+    outline: 0;
+}
+
+.table-panel {
+    overflow: hidden;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    height: 48px;
+    background: #fafbfc;
+    color: var(--muted);
+    font-size: 10px;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+td {
+    height: 58px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr:hover {
+    background: #fafbff;
+}
+
+.row-action {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.segmented {
+    display: flex;
+    background: #e9edf4;
+    border-radius: 9px;
+    padding: 3px;
+}
+
+.segmented button {
+    height: 32px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    padding: 0 12px;
+    font-size: 11px;
+}
+
+.segmented button.active {
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 2px 7px rgba(31,42,68,.08);
+}
+
+.settings-layout {
+    display: grid;
+    grid-template-columns: 1.45fr .75fr;
+    gap: 16px;
+}
+
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    padding: 17px;
+}
+
+.setting-field {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 9px 10px;
+}
+
+.setting-field label {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-bottom: 5px;
+}
+
+.setting-field input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    background: transparent;
+}
+
+.lock-list {
+    padding: 12px 17px;
+}
+
+.lock-row {
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+}
+
+.lock-row:last-child {
+    border: 0;
+}
+
+.lock-row strong {
+    display: block;
+    font-size: 12px;
+}
+
+.lock-row span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.record-cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+}
+
+.record-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.record-card span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.record-card strong {
+    display: block;
+    margin: 7px 0 10px;
+    font-size: 20px;
+}
+
+.record-card div {
+    color: var(--green);
+    font-size: 11px;
+}
+
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    min-width: 220px;
+    transform: translateY(20px);
+    opacity: 0;
+    pointer-events: none;
+    background: #172033;
+    color: #fff;
+    border-radius: 9px;
+    padding: 13px 16px;
+    font-size: 12px;
+    z-index: 50;
+    transition: .25s;
+}
+
+.toast.show {
+    transform: none;
+    opacity: 1;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(18,27,43,.42);
+    display: none;
+    place-items: center;
+    z-index: 40;
+}
+
+.modal-backdrop.open {
+    display: grid;
+}
+
+.modal {
+    width: 420px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(20,29,48,.25);
+}
+
+.modal-heading {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.modal-heading h2 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.modal-heading button {
+    border: 0;
+    background: transparent;
+    font-size: 24px;
+    color: var(--muted);
+}
+
+.modal form {
+    display: grid;
+    gap: 13px;
+    padding: 18px 20px 20px;
+}
+
+.modal label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.modal input,.modal select {
+    width: 100%;
+    height: 40px;
+    margin-top: 6px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 0 10px;
+    background: #fff;
+    color: var(--text);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+body.dark {
+    --bg: #111827;
+    --panel: #1a2333;
+    --text: #edf1f7;
+    --muted: #9aa4b5;
+    --line: #30394a;
+    --primary-soft: #303653;
+}
+
+.dark .topbar,.dark .btn.ghost,.dark .search,.dark .table-search,.dark .modal,.dark .modal input,.dark .modal select,.dark .record-card,.dark .filter-tabs button,.dark .setting-field,.dark .mini-setting,.dark .segmented button {
+    background: var(--panel);
+}
+
+.dark .search,.dark .table-search,.dark .modal input,.dark .modal select {
+    color: var(--text);
+}
+
+.dark th,.dark tbody tr:hover,.dark .date-box,.dark .segmented {
+    background: #151d2b;
+}
+
+.dark .stat-icon.blue {
+    background: #29304d;
+}
+
+.dark .stat-icon.purple {
+    background: #382f50;
+}
+
+.dark .stat-icon.green {
+    background: #203a31;
+}
+
+.dark .stat-icon.orange {
+    background: #443929;
+}
+
+@media(max-width: 1050px) {
+    .stats-grid {
+        grid-template-columns:repeat(2,1fr)
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr
+    }
+
+    .settings-layout {
+        grid-template-columns: 1fr
+    }
+
+    .record-cards {
+        grid-template-columns: repeat(2,1fr)
+    }
+}
+
+@media(max-width: 760px) {
+    .sidebar {
+        transform:translateX(-100%)
+    }
+
+    .sidebar.open {
+        transform: none
+    }
+
+    .menu-btn {
+        display: block
+    }
+
+    main {
+        margin-left: 0
+    }
+
+    .topbar {
+        padding: 0 16px
+    }
+
+    .search {
+        display: none
+    }
+
+    .content {
+        padding: 24px 16px
+    }
+
+    .top-actions .ghost {
+        display: none
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr
+    }
+
+    .settings-grid {
+        grid-template-columns: repeat(2,1fr)
+    }
+
+    .record-cards {
+        grid-template-columns: 1fr
+    }
+
+    .page-heading {
+        height: auto
+    }
+
+    .toolbar {
+        height: auto;
+        padding: 10px 0
+    }
+
+    .table-panel {
+        margin-top: 8px
+    }
+}
+
+@media(max-width: 480px) {
+    .stats-grid {
+        grid-template-columns:1fr
+    }
+
+    .top-actions .primary {
+        font-size: 0;
+        width: 42px;
+        padding: 0
+    }
+
+    .top-actions .primary::first-letter {
+        font-size: 14px
+    }
+
+    .settings-grid {
+        grid-template-columns: 1fr
+    }
+
+    .update-badge {
+        display: none
+    }
+
+    .year-chart {
+        gap: 5px
+    }
+
+    .mini-settings {
+        grid-template-columns: repeat(2,1fr)
+    }
+}
+
+
+.cell-input { width:100%; max-width:130px; height:34px; border:1px solid var(--line); border-radius:7px; padding:0 8px; background:#fff; color:var(--text); text-align:right; font-weight:600; }
+.cell-input:focus { outline:0; border-color:var(--primary); }
+.table-note { color:var(--muted); font-size:11px; }
+.pair-row { display:grid; grid-template-columns:1.2fr 1fr 34px; gap:8px; align-items:center; margin-bottom:8px; }
+.pair-row input { width:100%; height:38px; border:1px solid var(--line); border-radius:8px; padding:0 10px; background:#fff; color:var(--text); min-width:0; }
+.pair-row .row-action { height:38px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+.lock-fields { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.lock-fields label { color:var(--muted); font-size:11px; }
+.lock-fields input { width:100%; height:38px; margin-top:5px; border:1px solid var(--line); border-radius:8px; padding:0 10px; background:#fff; color:var(--text); font-weight:600; }
+.modal-note { margin:0; color:var(--muted); font-size:11px; line-height:1.5; }
+.lock-actions { display:flex; align-items:center; gap:10px; margin-top:7px; }
+.lock-actions .text-btn { padding:0; font-size:11px; }
+.lock-actions .row-action { font-size:14px; }
+.modal { width:min(420px, calc(100vw - 32px)); max-height:calc(100vh - 48px); overflow-y:auto; }
+.toolbar { flex-wrap:wrap; gap:10px; }
+@media(max-width:640px) { .lock-fields { grid-template-columns:1fr } }
+.dark .cell-input, .dark .pair-row input, .dark .pair-row .row-action, .dark .lock-fields input { background:var(--panel); color:var(--text); }
+/* ---- Koyu tema uyumluluk düzeltmeleri ---- */
+.dark .bar-track { background:#253046; }
+.dark .filter-tabs button.active { border-color:#4a5498; }
+.dark .pill.arife { background:#3d3220; color:#e0a437; }
+.dark .pill.bayram { background:#1e3529; color:#57cf8f; }
+.dark .toast { background:#2b364f; box-shadow:0 10px 30px rgba(0,0,0,.4); }
+.dark .date-box { background:#253046; }
+.dark .bar-fill { background:linear-gradient(180deg,#8a93fa,#6a76f2); }
+.empty { padding:14px 0; color:var(--muted); font-size:12px; text-align:center; }
+.const-pill { margin:2px 4px 2px 0; background:#f1f3f8; color:#586174; }
+.dark .const-pill { background:#253046; color:#a9b4c9; }
+/* ---- Bayram listeleri ---- */
+.bayram-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.bayram-list { padding:4px 20px 12px; }
+.bayram-row { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:56px; border-bottom:1px solid var(--line); }
+.bayram-row:last-child { border-bottom:0; }
+.bayram-info { min-width:0; }
+.bayram-info strong { display:block; font-size:12px; }
+.bayram-info span { display:block; color:var(--muted); font-size:10px; margin-top:3px; }
+.bayram-actions { display:flex; gap:6px; white-space:nowrap; }
+.req-star { color:var(--primary); }
+@media(max-width:1050px) { .bayram-grid { grid-template-columns:1fr } }
+@media(max-width:760px) { .bayram-list { padding:4px 16px 10px } }
+/* ---- Hazır seçim (suggest) açılır menüsü ---- */
+.suggest-wrap { position:relative; display:block; }
+.suggest-wrap input { width:100%; padding-right:26px; }
+.suggest-arrow { position:absolute; right:4px; top:50%; transform:translateY(-50%); border:0; background:none; color:var(--muted); cursor:pointer; font-size:11px; line-height:1; padding:3px 5px; }
+.suggest-list { position:absolute; top:calc(100% + 3px); left:0; right:0; z-index:60; background:#fff; border:1px solid var(--line); border-radius:8px; box-shadow:0 12px 28px rgba(15,23,42,.16); max-height:196px; overflow-y:auto; display:none; }
+.suggest-list.open { display:block; }
+.suggest-item { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid var(--line); background:none; padding:9px 12px; font-size:12px; cursor:pointer; color:var(--text); font-family:inherit; }
+.suggest-item:last-child { border-bottom:0; }
+.suggest-item:hover { background:#f1f3f8; }
+.suggest-empty { padding:10px 12px; font-size:11px; color:var(--muted); }
+.dark .suggest-list { background:#1d2839; box-shadow:0 12px 28px rgba(0,0,0,.45); }
+.dark .suggest-item:hover { background:#253046; }
+</style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">V</div>
+      <div><strong>VardiyaCep</strong><span>Veri Merkezi</span></div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item" data-view="genel"><span class="nav-icon">⌂</span><span>Genel Bakış</span></button>
+      <button class="nav-item" data-view="tatiller"><span class="nav-icon">◷</span><span>Tatiller</span><b id="holidayCount">0</b></button>
+      <button class="nav-item" data-view="bayramlar"><span class="nav-icon">✦</span><span>Bayram Listeleri</span></button>
+      <button class="nav-item" data-view="yevmiye"><span class="nav-icon">₺</span><span>Günlük Yevmiye</span></button>
+      <button class="nav-item" data-view="sabitler"><span class="nav-icon">≡</span><span>Sabitler</span></button>
+      <button class="nav-item active" data-view="ayarlar"><span class="nav-icon">⚙</span><span>Hesap Ayarları</span></button>
+      <button class="nav-item" data-view="kayitlar"><span class="nav-icon">▦</span><span>Kayıtlar</span></button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sync-state"><i></i><span>Yerel çalışma alanı</span></div>
+      <button class="icon-btn" id="themeBtn" title="Tema değiştir">☼</button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Menü">☰</button>
+      <div class="search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Verilerde ara…"></div>
+      <div class="top-actions">
+        <button class="btn ghost" id="importBtn">↑ JSON Yükle</button>
+        <button class="btn primary" id="exportBtn">↓ JSON İndir</button>
+        <input type="file" id="fileInput" accept=".json,application/json" multiple="" hidden="">
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="view" id="view-genel">
+        <div class="page-heading">
+          <div><p class="eyebrow">VERİ MERKEZİ</p><h1>Genel Bakış</h1></div>
+          <div class="update-badge"><span>Son güncelleme</span><strong id="lastUpdate">Dosya yüklenmedi</strong></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon blue">◷</div><div><span>Tanımlı tatil</span><strong id="statHolidays">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon purple">₺</div><div><span>Yevmiye yılı</span><strong id="statYears">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon green">⚙</div><div><span>Aktif hesap ayarı</span><strong id="statSettings">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon orange">▦</div><div><span>Toplam kayıt</span><strong id="statRecords">0</strong></div></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel next-holidays">
+            <div class="panel-heading"><div><p>TAKVİM</p><h2>Yaklaşan tatiller</h2></div><button class="text-btn" data-go="tatiller">Tümünü gör →</button></div>
+            <div id="upcomingList" class="holiday-list"><div class="empty">Henüz tatil kaydı yok.</div></div>
+          </article>
+          <article class="panel distribution">
+            <div class="panel-heading"><div><p>DAĞILIM</p><h2>Günlük yevmiyeler</h2></div></div>
+            <div class="year-chart" id="yearChart"><div class="empty">Yevmiye verisi yok.</div></div>
+          </article>
+        </div>
+
+        <div class="dashboard-grid bottom-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><p>AYARLAR</p><h2>Hesap parametreleri</h2></div><button class="text-btn" data-go="ayarlar">Düzenle →</button></div>
+            <div class="mini-settings" id="miniSettings"><div class="mini-setting"><span>D0</span><strong>—</strong></div><div class="mini-setting"><span>D1</span><strong>—</strong></div><div class="mini-setting"><span>D2</span><strong>—</strong></div><div class="mini-setting"><span>D3</span><strong>—</strong></div><div class="mini-setting"><span>DMesaiCarpan</span><strong>—</strong></div><div class="mini-setting"><span>DBayram</span><strong>—</strong></div></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><p>SİSTEM</p><h2>Dosya bilgileri</h2></div></div>
+            <div class="file-info" id="fileInfo">
+    <div class="file-row"><span>Veri dosyası</span><strong>vardiyacep-tam-yedek</strong></div>
+    <div class="file-row"><span>Başlangıç</span><strong>1900-01-11</strong></div>
+    <div class="file-row"><span>Hesap sürümü</span><strong>—</strong></div>
+    <div class="file-row"><span>Vardiya değerleri</span><strong>D1 6 · D2 6</strong></div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-tatiller">
+        <div class="page-heading"><div><p class="eyebrow">TAKVİM</p><h1>Tatiller</h1></div><button class="btn primary" id="addHolidayBtn">＋ Yeni Tatil</button></div>
+        <div class="toolbar"><div class="filter-tabs" id="holidayFilters"><button class="active" data-filter="all">Tümü</button><button data-filter="bayram" class="">Bayram</button><button data-filter="arife" class="">Arife</button></div><input class="table-search" id="holidaySearch" placeholder="Tatil ara…"></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Tatil</th><th>Tür</th><th></th></tr></thead><tbody id="holidayTable"><tr><td colspan="4" style="text-align:center;color:var(--muted)">Kayıt bulunamadı.</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="view" id="view-bayramlar">
+        <div class="page-heading"><div><p class="eyebrow">TAKVİM</p><h1>Bayram Listeleri</h1></div></div>
+        <div class="bayram-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><p>HER YIL TEKRAR EDEN</p><h2>Milli Bayramlar</h2></div><button class="text-btn" id="addMilliBtn">＋ Ekle</button></div>
+            <div id="milliList" class="bayram-list"><div class="empty">Milli bayram kaydı yok.</div></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><p>TATİL GÜNÜ ADLARI</p><h2>Dini Bayramlar</h2></div><button class="text-btn" id="addDiniBtn">＋ Ekle</button></div>
+            <div id="diniList" class="bayram-list"><div class="empty">Dini bayram kaydı yok.</div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-yevmiye">
+        <div class="page-heading"><div><p class="eyebrow">ÜCRET</p><h1>Günlük Yevmiye</h1></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><div class="segmented" id="yearTabs"></div><button class="btn primary" id="addYearBtn">＋ Yıl</button></div></div>
+        <div class="toolbar"><div class="filter-tabs" id="periodTabs"></div><span class="table-note">Hücre değişiklikleri otomatik kaydedilir</span><div style="display:flex;gap:8px"><button class="btn ghost" id="addPeriodBtn">＋ Dönem</button><button class="btn primary" id="addRoleBtn">＋ Görev</button></div></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead id="wageHead"><tr><th>Veri yok</th></tr></thead><tbody id="wageTable"><tr><td style="color:var(--muted)">Yevmiye verisi bulunamadı.</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="view" id="view-sabitler">
+        <div class="page-heading"><div><p class="eyebrow">ÜCRET</p><h1>Sabit Katsayılar</h1></div><button class="btn primary" id="addConstantBtn">＋ Sabit Ekle</button></div>
+        <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Yıl</th><th>Dönem</th><th>Parametreler</th><th></th></tr></thead><tbody id="constantTable"><tr><td colspan="3" style="color:var(--muted)">Sabit değer bulunamadı.</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="view active" id="view-ayarlar">
+        <div class="page-heading"><div><p class="eyebrow">SİSTEM</p><h1>Hesap Ayarları</h1></div><button class="btn primary" id="saveSettingsBtn">Değişiklikleri Kaydet</button></div>
+        <div class="settings-layout">
+          <article class="panel"><div class="panel-heading"><div><p>AKTİF DEĞERLER</p><h2>Varsayılan ayarlar</h2></div></div><div class="settings-grid" id="settingsGrid"><div style="color:var(--muted);padding:10px">Hesap ayarı dosyası yüklenmedi.</div></div></article>
+          <article class="panel"><div class="panel-heading"><div><p>GEÇMİŞ</p><h2>Tarih kilitleri</h2></div><button class="text-btn" id="addLockBtn">＋ Kilit ekle</button></div><div id="lockList" class="lock-list"><div style="color:var(--muted);font-size:12px;padding:10px">Kilit kaydı yok.</div></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-kayitlar">
+        <div class="page-heading"><div><p class="eyebrow">VERİLER</p><h1>Kayıtlar</h1></div></div>
+        <div class="record-cards" id="recordCards"><article class="record-card"><span>Yıllık izinler</span><strong>0</strong><div>● Kayıt hazır</div></article><article class="record-card"><span>Ek çalışma</span><strong>0</strong><div>● Kayıt hazır</div></article><article class="record-card"><span>Notlar</span><strong>0</strong><div>● Kayıt hazır</div></article><article class="record-card"><span>Vardiya geçmişi</span><strong>0</strong><div>● Kayıt hazır</div></article><article class="record-card"><span>Görev geçmişi</span><strong>0</strong><div>● Kayıt hazır</div></article></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-backdrop" id="holidayModal">
+    <div class="modal">
+      <div class="modal-heading"><h2 id="holidayModalTitle">Yeni tatil ekle</h2><button data-close="holidayModal">×</button></div>
+      <form id="holidayForm">
+        <label>Tarih<input type="date" id="holidayDate" required=""></label>
+        <label>Adı<input type="text" id="holidayLabel" placeholder="Tatil adı" required=""></label>
+        <label>Tür<select id="holidayType"><option value="bayram">Bayram</option><option value="arife">Arife</option></select></label>
+        <div class="modal-actions"><button type="button" class="btn ghost" data-close="holidayModal">İptal</button><button type="submit" class="btn primary" id="holidaySubmit">Ekle</button></div>
+      </form>
+    </div>
+  </div>
+
+    <div class="modal-backdrop" id="yearModal">
+    <div class="modal">
+      <div class="modal-heading"><h2>Yeni yıl ekle</h2><button data-close="yearModal">×</button></div>
+      <form id="yearForm">
+        <label>Yıl<input type="number" id="newYearInput" min="1990" max="2100" placeholder="2027" required></label>
+        <p class="modal-note">Yıl, İlk 6 ay ve Son 6 ay dönemleri boş tablo olarak oluşturulur; görevleri sonra ekleyebilirsiniz.</p>
+        <div class="modal-actions"><button type="button" class="btn ghost" data-close="yearModal">İptal</button><button type="submit" class="btn primary">Ekle</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="periodModal">
+    <div class="modal">
+      <div class="modal-heading"><h2>Yeni dönem ekle</h2><button data-close="periodModal">×</button></div>
+      <form id="periodForm">
+        <label>Dönem adı<input type="text" id="periodNameInput" placeholder="örn. ilk6 / son6" required></label>
+        <div class="modal-actions"><button type="button" class="btn ghost" data-close="periodModal">İptal</button><button type="submit" class="btn primary">Ekle</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="roleModal">
+    <div class="modal">
+      <div class="modal-heading"><h2>Yeni görev ekle</h2><button data-close="roleModal">×</button></div>
+      <form id="roleForm">
+        <label>Görev adı<input type="text" id="roleName" placeholder="örn. 3.KAPTAN" required></label>
+        <p class="modal-note">Derece ücretlerini doldurun; boş bırakılanlar tabloda sonra düzenlenebilir.</p>
+        <div class="lock-fields" id="roleDegreeFields"></div>
+        <div class="modal-actions"><button type="button" class="btn ghost" data-close="roleModal">İptal</button><button type="submit" class="btn primary">Ekle</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="sabitlerModal">
+    <div class="modal">
+      <div class="modal-heading"><h2 id="sabitlerModalTitle">Yeni sabit ekle</h2><button data-close="sabitlerModal">×</button></div>
+      <form id="sabitlerForm">
+        <label>Yıl<input type="text" id="sabitlerYear" list="yearList" placeholder="2026" required></label>
+        <datalist id="yearList"></datalist>
+        <label>Dönem<select id="sabitlerPeriod"><option value="ilk6">İlk 6 ay</option><option value="son6">Son 6 ay</option></select></label>
+        <p class="modal-note">Parametre adı ve değeri girin; yeni satır için ＋ Parametre ekle düğmesini kullanın.</p>
+        <div id="sabitlerPairs"></div>
+        <button type="button" class="btn ghost" id="addPairBtn">＋ Parametre ekle</button>
+        <div class="modal-actions"><button type="button" class="btn ghost" data-close="sabitlerModal">İptal</button><button type="submit" class="btn primary" id="sabitlerSubmit">Ekle</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="lockModal">
+    <div class="modal">
+      <div class="modal-heading"><h2 id="lockModalTitle">Tarih kilidi ekle</h2><button data-close="lockModal">×</button></div>
+      <form id="lockForm">
+        <label>Kilit tarihi<input type="date" id="lockDate" required></label>
+        <p class="modal-note" id="lockModalNote">Değerler mevcut hesap ayarlarından dolduruldu; boş bırakılanlar kilide dahil edilmez.</p>
+        <div class="lock-fields" id="lockFields"></div>
+        <div class="modal-actions"><button type="button" class="btn ghost" data-close="lockModal">İptal</button><button type="submit" class="btn primary" id="lockSubmit">Kaydet</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="bayramModal">
+    <div class="modal">
+      <div class="modal-heading"><h2 id="bayramModalTitle">Bayram ekle</h2><button data-close="bayramModal">×</button></div>
+      <form id="bayramForm">
+        <label>Ad<input type="text" id="bayramName" placeholder="örn. Zafer Bayramı" required></label>
+        <label id="bayramDateLabel">Tarih (GG.AA – her yıl tekrar eder)<span class="req-star"> *</span><input type="text" id="bayramDate" inputmode="numeric" placeholder="örn. 30.08"></label>
+        <div class="modal-actions"><button type="button" class="btn ghost" data-close="bayramModal">İptal</button><button type="submit" class="btn primary" id="bayramSubmit">Ekle</button></div>
+      </form>
+    </div>
+  </div>
+
+<script>
+const state = {
+  data: null,
+  settings: null,
+  holidayFilter: 'all',
+  selectedYear: null,
+  selectedPeriod: null,
+  editHolidayIndex: null,
+  sabitlerEdit: null,
+  lockEditIndex: null,
+  bayramEdit: null
+};
+
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+
+const emptyData = {
+  guncellemeTarihi: "",
+  baslangic: "1900-01-11",
+  vrd1: 6,
+  vrd2: 6,
+  tatiller: [],
+  millibayramlar: {},
+  dinibayramlar: [],
+  mezuniyet: [],
+  gorevler: [],
+  Gunluk_yevmiye: {},
+  sabitler: {},
+  dosyaTuru: "vardiyacep-tam-yedek",
+  kayitlar: { yillikIzinler: [], ekCalisma: [], notlar: [], vardiyaGecmisi: [], gorevGecmisi: [] }
+};
+
+function normalizeData(data) {
+  return { ...emptyData, ...data, kayitlar: { ...emptyData.kayitlar, ...(data.kayitlar || {}) } };
+}
+
+function stamp() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  return `${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()}_${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function loadLocal() {
+  try {
+    const d = localStorage.getItem('vardiyacepData');
+    const s = localStorage.getItem('vardiyacepSettings');
+    state.data = normalizeData(d ? JSON.parse(d) : emptyData);
+    state.settings = s ? JSON.parse(s) : null;
+  } catch (_) {
+    state.data = normalizeData(emptyData);
+  }
+  renderAll();
+}
+
+function persist() {
+  localStorage.setItem('vardiyacepData', JSON.stringify(state.data));
+  if (state.settings) localStorage.setItem('vardiyacepSettings', JSON.stringify(state.settings));
+}
+
+// İçerik değişen her işlemde güncelleme damgası + kaydet + tüm ekranları yenile
+function commit(msg) {
+  if (state.data) state.data.guncellemeTarihi = stamp();
+  if (state.settings) { state.settings.guncellemeTarihi = stamp(); state.settings.tarih = new Date().toISOString(); }
+  persist();
+  renderAll();
+  if (msg) showToast(msg);
+}
+
+function formatDate(dateString) {
+  if (!dateString) return "—";
+  const d = new Date(dateString.includes('-') ? dateString + 'T12:00:00' : dateString);
+  return isNaN(d) ? dateString : d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+function parseHolidayDate(dateString) {
+  const d = new Date(dateString + 'T12:00:00');
+  return isNaN(d) ? null : d;
+}
+
+function getUpcomingHolidays(limit = 5) {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const dated = state.data.tatiller.map(h => ({ ...h, _date: parseHolidayDate(h.date) })).filter(h => h._date);
+  return dated.filter(h => h._date >= today).sort((a, b) => a._date - b._date).slice(0, limit);
+}
+
+function periodLabel(p) { return p === 'ilk6' ? 'İlk 6 ay' : p === 'son6' ? 'Son 6 ay' : p; }
+
+function renderAll() {
+  renderStats();
+  renderUpcoming();
+  renderYearChart();
+  renderMiniSettings();
+  renderFileInfo();
+  renderHolidayTable();
+  renderWage();
+  renderConstants();
+  renderBayramlar();
+  renderSettings();
+  renderRecords();
+}
+
+function renderStats() {
+  const holidays = state.data.tatiller?.length || 0;
+  const wageYears = Object.keys(state.data.Gunluk_yevmiye || {}).length;
+  const settingCount = state.settings ? Object.keys(state.settings.hesapAyarlari || {}).length : 0;
+  const r = state.data.kayitlar || {};
+  const recordCount = Object.values(r).reduce((n, v) => n + (Array.isArray(v) ? v.length : 0), 0);
+  $('#statHolidays').textContent = holidays;
+  $('#holidayCount').textContent = holidays;
+  $('#statYears').textContent = wageYears;
+  $('#statSettings').textContent = settingCount;
+  $('#statRecords').textContent = recordCount;
+  $('#lastUpdate').textContent = state.data.guncellemeTarihi?.replaceAll('_', ' ') || 'Dosya yüklenmedi';
+}
+
+function renderUpcoming() {
+  let items = getUpcomingHolidays();
+  if (!items.length) items = state.data.tatiller.map(h => ({ ...h, _date: parseHolidayDate(h.date) })).filter(h => h._date).sort((a, b) => a._date - b._date).slice(0, 5);
+  $('#upcomingList').innerHTML = items.length ? items.map(h => {
+    const d = h._date;
+    return `<div class="holiday-row">
+      <div class="date-box"><strong>${d.getDate()}</strong><span>${d.toLocaleDateString('tr-TR', { month: 'short' })}</span></div>
+      <div class="holiday-name"><strong>${escapeHtml(h.label)}</strong><span>${d.toLocaleDateString('tr-TR', { weekday: 'long', year: 'numeric' })}</span></div>
+      <span class="pill ${h.type}">${h.type === 'arife' ? 'Arife' : 'Bayram'}</span>
+    </div>`;
+  }).join('') : `<div class="empty">Henüz tatil kaydı yok.</div>`;
+}
+
+function renderYearChart() {
+  const values = Object.entries(state.data.Gunluk_yevmiye || {}).map(([year, periods]) => {
+    const prices = [];
+    Object.values(periods).forEach(group => Object.values(group).forEach(degrees => Object.values(degrees).forEach(v => { if (typeof v === 'number') prices.push(v); })));
+    return [year, prices.length ? Math.max(...prices) : 0];
+  }).sort((a, b) => a[0] - b[0]);
+  const max = Math.max(...values.map(v => v[1]), 1);
+  $('#yearChart').innerHTML = values.length ? values.map(([year, value]) => `
+    <div class="year-bar" title="${escapeAttr(year)}: ${value.toLocaleString('tr-TR')}">
+      <div class="bar-track"><div class="bar-fill" style="height:${Math.max(8, (value / max) * 100)}%"></div></div><span>${escapeHtml(year)}</span>
+    </div>`).join('') : '<div class="empty">Yevmiye verisi yok.</div>';
+}
+
+function renderMiniSettings() {
+  const a = state.settings?.hesapAyarlari || {};
+  const keys = ['D0', 'D1', 'D2', 'D3', 'DMesaiCarpan', 'DBayram'];
+  $('#miniSettings').innerHTML = keys.map(k => `<div class="mini-setting"><span>${k}</span><strong>${a[k] ?? '—'}</strong></div>`).join('');
+}
+
+function renderFileInfo() {
+  $('#fileInfo').innerHTML = `
+    <div class="file-row"><span>Veri dosyası</span><strong>${escapeHtml(state.data.dosyaTuru || '—')}</strong></div>
+    <div class="file-row"><span>Başlangıç</span><strong>${escapeHtml(state.data.baslangic || '—')}</strong></div>
+    <div class="file-row"><span>Hesap sürümü</span><strong>${state.settings?.surum ?? '—'}</strong></div>
+    <div class="file-row"><span>Vardiya değerleri</span><strong>D1 ${state.data.vrd1 ?? '—'} · D2 ${state.data.vrd2 ?? '—'}</strong></div>`;
+}
+
+function renderHolidayTable() {
+  const search = ($('#holidaySearch').value || '').toLocaleLowerCase('tr');
+  let items = state.data.tatiller || [];
+  if (state.holidayFilter !== 'all') items = items.filter(h => h.type === state.holidayFilter);
+  if (search) items = items.filter(h => `${h.label} ${h.date} ${h.type}`.toLocaleLowerCase('tr').includes(search));
+  items = [...items].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  $('#holidayTable').innerHTML = items.length ? items.map(h => {
+    const idx = state.data.tatiller.indexOf(h);
+    return `<tr>
+    <td><strong>${formatDate(h.date)}</strong></td><td>${escapeHtml(h.label)}</td>
+    <td><span class="pill ${h.type}">${h.type === 'arife' ? 'Arife' : 'Bayram'}</span></td>
+    <td style="text-align:right;white-space:nowrap">
+      <button class="row-action" title="Düzenle" data-hedit="${idx}">✎</button>
+      <button class="row-action" title="Sil" data-hdel="${idx}">×</button>
+    </td>
+  </tr>`;
+  }).join('') : '<tr><td colspan="4" style="text-align:center;color:var(--muted)">Kayıt bulunamadı.</td></tr>';
+}
+
+function renderWage() {
+  const wages = state.data.Gunluk_yevmiye || {};
+  const years = Object.keys(wages).sort();
+  if (!years.length) {
+    $('#yearTabs').innerHTML = '';
+    $('#periodTabs').innerHTML = '';
+    $('#wageHead').innerHTML = '<tr><th>Veri yok</th></tr>';
+    $('#wageTable').innerHTML = '<tr><td style="color:var(--muted)">Yevmiye verisi bulunamadı. ＋ Yıl düğmesi ile başlayabilirsiniz.</td></tr>';
+    return;
+  }
+  if (!state.selectedYear || !years.includes(state.selectedYear)) state.selectedYear = years[years.length - 1];
+  $('#yearTabs').innerHTML = years.map(y => `<button class="${y === state.selectedYear ? 'active' : ''}" data-year="${escapeAttr(y)}">${escapeHtml(y)}</button>`).join('');
+  const periods = Object.keys(wages[state.selectedYear] || {});
+  if (!state.selectedPeriod || !periods.includes(state.selectedPeriod)) state.selectedPeriod = periods[0];
+  $('#periodTabs').innerHTML = periods.map(p => `<button class="${p === state.selectedPeriod ? 'active' : ''}" data-period="${escapeAttr(p)}">${escapeHtml(periodLabel(p))}</button>`).join('');
+  const group = wages[state.selectedYear][state.selectedPeriod] || {};
+  const roles = Object.keys(group);
+  const degrees = [...new Set(roles.flatMap(r => Object.keys(group[r] || {})))];
+  $('#wageHead').innerHTML = `<tr><th>Görev</th>${degrees.map(d => `<th>${escapeHtml(d)}</th>`).join('')}<th style="text-align:right"></th></tr>`;
+  $('#wageTable').innerHTML = roles.length ? roles.map(role => `<tr>
+    <td><strong>${escapeHtml(role)}</strong></td>
+    ${degrees.map(d => `<td><input class="cell-input" type="text" inputmode="decimal" data-wy="${escapeAttr(state.selectedYear)}" data-wp="${escapeAttr(state.selectedPeriod)}" data-wr="${escapeAttr(role)}" data-wd="${escapeAttr(d)}" value="${typeof group[role]?.[d] === 'number' ? group[role][d] : ''}" placeholder="—"></td>`).join('')}
+    <td style="text-align:right"><button class="row-action" title="Görevi sil" data-wdel="${escapeAttr(role)}">×</button></td>
+  </tr>`).join('') : `<tr><td colspan="${degrees.length + 2}" style="color:var(--muted)">Bu dönemde görev yok. ＋ Görev ile ekleyin.</td></tr>`;
+  $$('#yearTabs button').forEach(b => b.onclick = () => { state.selectedYear = b.dataset.year; state.selectedPeriod = null; renderWage(); });
+  $$('#periodTabs button').forEach(b => b.onclick = () => { state.selectedPeriod = b.dataset.period; renderWage(); });
+}
+
+function renderConstants() {
+  const rows = [];
+  Object.entries(state.data.sabitler || {}).sort((a, b) => a[0].localeCompare(b[0])).forEach(([year, periods]) =>
+    Object.entries(periods).forEach(([period, values]) => {
+      rows.push(`<tr>
+      <td><strong>${escapeHtml(year)}</strong></td>
+      <td>${escapeHtml(periodLabel(period))}</td>
+      <td>${Object.entries(values).map(([k, v]) => `<span class="pill const-pill">${escapeHtml(k)}: ${escapeHtml(v)}</span>`).join('')}</td>
+      <td style="text-align:right;white-space:nowrap">
+        <button class="row-action" title="Düzenle" data-cedit data-cyear="${escapeAttr(year)}" data-cperiod="${escapeAttr(period)}">✎</button>
+        <button class="row-action" title="Sil" data-cdel data-cyear="${escapeAttr(year)}" data-cperiod="${escapeAttr(period)}">×</button>
+      </td>
+    </tr>`);
+    }));
+  $('#constantTable').innerHTML = rows.length ? rows.join('') : '<tr><td colspan="4" style="color:var(--muted)">Sabit değer bulunamadı.</td></tr>';
+}
+
+function renderSettings() {
+  const a = state.settings?.hesapAyarlari || {};
+  $('#settingsGrid').innerHTML = Object.entries(a).map(([k, v]) => `<div class="setting-field"><label>${escapeHtml(k)}</label><input data-setting="${escapeAttr(k)}" type="text" inputmode="decimal" value="${escapeAttr(v)}"></div>`).join('') || '<div style="color:var(--muted);padding:10px">Hesap ayarı dosyası yüklenmedi.</div>';
+  const locks = state.settings?.hesapKilitleri || [];
+  $('#lockList').innerHTML = locks.length ? locks.map((l, i) => `<div class="lock-row">
+    <strong>${formatDate(l.tarih)}</strong><span>${Object.keys(l.degerler || {}).length} kilitli değer</span>
+    <div class="lock-actions">
+      <button class="text-btn" data-lockapply="${i}">Uygula</button>
+      <button class="row-action" title="Düzenle" data-lockedit="${i}">✎</button>
+      <button class="row-action" title="Sil" data-lockdel="${i}">×</button>
+    </div>
+  </div>`).join('') : '<div style="color:var(--muted);font-size:12px;padding:10px">Kilit kaydı yok.</div>';
+}
+
+function renderRecords() {
+  const r = state.data.kayitlar || {};
+  const entries = [
+    ['Yıllık izinler', r.yillikIzinler],
+    ['Ek çalışma', r.ekCalisma],
+    ['Notlar', r.notlar],
+    ['Vardiya geçmişi', r.vardiyaGecmisi],
+    ['Görev geçmişi', r.gorevGecmisi]
+  ];
+  $('#recordCards').innerHTML = entries.map(([name, val]) => `<article class="record-card"><span>${name}</span><strong>${Array.isArray(val) ? val.length : 0}</strong><div>● Kayıt hazır</div></article>`).join('');
+}
+
+function escapeHtml(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function escapeAttr(v) { return escapeHtml(v); }
+
+/* ---- Hazır seçim listeleri (uygulama içi sabit) ---- */
+const SUGGEST = {
+  diniBayram: ['Ramazan Bayramı Arifesi', 'Ramazan Bayramı 1.gün', 'Ramazan Bayramı 2.gün', 'Ramazan Bayramı 3.gün', 'Kurban Bayramı Arifesi', 'Kurban Bayramı 1.gün', 'Kurban Bayramı 2.gün', 'Kurban Bayramı 3.gün', 'Kurban Bayramı 4.gün'],
+  milliBayram: ['Yılbaşı', 'Ulusal Egemenlik ve Çocuk Bayramı', 'İşçi Bayramı', 'Atatürk’ü Anma,Gençlik ve Spor Bayramı', 'Demokrasi ve Milli Birlik Günü', 'Zafer Bayramı', 'Cumhuriyet Bayramı Arifesi', 'Cumhuriyet Bayramı'],
+  gorev: ['KAPTAN', 'BAŞ MK', '2.KAPTAN', '2.KAPTAN ÜST GÖREV', 'U.GEMİCİ', 'YAĞCI'],
+  param: ['KIDEM', 'İAŞE', 'SOSYAL', 'MAKAM']
+};
+
+/* Girdiye tıklanınca/odaklanınca tüm hazır seçimleri gösteren açılır menü; yazıldıkça süzer, serbest yazım serbest. */
+function attachSuggest(input, getOptions) {
+  if (!input) return null;
+  if (input.suggestApi) return input.suggestApi;
+  input.setAttribute('autocomplete', 'off');
+  const wrap = document.createElement('div');
+  wrap.className = 'suggest-wrap';
+  input.parentNode.insertBefore(wrap, input);
+  wrap.appendChild(input);
+  const arrow = document.createElement('button');
+  arrow.type = 'button';
+  arrow.className = 'suggest-arrow';
+  arrow.title = 'Hazır seçimler';
+  arrow.textContent = '▾';
+  const list = document.createElement('div');
+  list.className = 'suggest-list';
+  wrap.appendChild(arrow);
+  wrap.appendChild(list);
+  const hide = () => list.classList.remove('open');
+  const reset = () => { list.innerHTML = ''; hide(); };
+  const render = () => {
+    const q = input.value.trim().toLocaleLowerCase('tr');
+    const opts = getOptions().filter(o => !q || o.toLocaleLowerCase('tr').includes(q));
+    list.innerHTML = opts.length ? opts.map(o => `<button type="button" class="suggest-item">${escapeHtml(o)}</button>`).join('') : '<div class="suggest-empty">Hazır seçim yok — serbest yazabilirsiniz</div>';
+    list.classList.add('open');
+  };
+  input.addEventListener('focus', render);
+  input.addEventListener('input', render);
+  input.addEventListener('click', render);
+  arrow.onclick = () => { if (!list.classList.contains('open')) { input.focus(); render(); } else hide(); };
+  list.addEventListener('click', e => {
+    const it = e.target.closest('.suggest-item');
+    if (!it) return;
+    input.value = it.textContent;
+    hide();
+    input.focus();
+  });
+  input.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+  document.addEventListener('click', e => { if (!wrap.contains(e.target)) hide(); });
+  input.suggestApi = { hide, render, reset };
+  return input.suggestApi;
+}
+
+function bindPairSuggests() {
+  $$('#sabitlerPairs .pair-key').forEach(inp => attachSuggest(inp, () => SUGGEST.param));
+}
+
+/* ---- Tatiller: sil / düzenle / ekle ---- */
+function deleteHoliday(idx) {
+  const h = state.data.tatiller[idx];
+  if (!h) return;
+  if (!confirm('"' + h.label + '" tatilini silmek istiyor musunuz?')) return;
+  state.data.tatiller.splice(idx, 1);
+  commit('Tatil silindi');
+}
+
+function openHolidayModal(idx = null) {
+  state.editHolidayIndex = idx;
+  holidaySuggest?.reset();
+  $('#holidayModalTitle').textContent = idx === null ? 'Yeni tatil ekle' : 'Tatili düzenle';
+  $('#holidaySubmit').textContent = idx === null ? 'Ekle' : 'Kaydet';
+  if (idx === null) $('#holidayForm').reset();
+  else {
+    const h = state.data.tatiller[idx];
+    $('#holidayDate').value = h.date || '';
+    $('#holidayLabel').value = h.label || '';
+    $('#holidayType').value = h.type === 'arife' ? 'arife' : 'bayram';
+  }
+  $('#holidayModal').classList.add('open');
+}
+
+/* ---- Yevmiye yardımcıları ---- */
+function currentDegrees() {
+  const group = state.data.Gunluk_yevmiye?.[state.selectedYear]?.[state.selectedPeriod] || {};
+  const set = [...new Set(Object.values(group).flatMap(r => Object.keys(r || {})))];
+  if (set.length) return set;
+  const mz = Array.isArray(state.data.mezuniyet) ? state.data.mezuniyet : [];
+  return mz.length ? mz : ['LİSANS', 'ÖNLİSANS', 'LİSE'];
+}
+
+/* ---- Sabitler ---- */
+function pairRow(k = '', v = '') {
+  return `<div class="pair-row">
+    <input type="text" class="pair-key" placeholder="Parametre adı" value="${escapeAttr(k)}">
+    <input type="text" inputmode="decimal" class="pair-val" placeholder="Değer" value="${escapeAttr(v)}">
+    <button type="button" class="row-action pair-del" title="Kaldır">×</button>
+  </div>`;
+}
+
+function openSabitlerModal(year = null, period = null) {
+  state.sabitlerEdit = year && period ? { year, period } : null;
+  $('#sabitlerModalTitle').textContent = state.sabitlerEdit ? 'Sabitleri düzenle' : 'Yeni sabit ekle';
+  $('#sabitlerSubmit').textContent = state.sabitlerEdit ? 'Kaydet' : 'Ekle';
+  $('#yearList').innerHTML = Object.keys(state.data.sabitler || {}).sort().map(y => `<option value="${escapeAttr(y)}">`).join('');
+  const yIn = $('#sabitlerYear');
+  yIn.value = year || '';
+  yIn.readOnly = !!state.sabitlerEdit;
+  const pSel = $('#sabitlerPeriod');
+  pSel.value = period || 'ilk6';
+  pSel.disabled = !!state.sabitlerEdit;
+  const vals = state.sabitlerEdit ? (state.data.sabitler?.[year]?.[period] || {}) : {};
+  $('#sabitlerPairs').innerHTML = Object.keys(vals).length ? Object.entries(vals).map(([k, v]) => pairRow(k, v)).join('') : pairRow();
+  bindPairSuggests();
+  $('#sabitlerModal').classList.add('open');
+}
+
+function deleteConstant(year, period) {
+  if (!confirm(year + ' · ' + periodLabel(period) + ' sabitlerini silmek istiyor musunuz?')) return;
+  if (state.data.sabitler?.[year]) {
+    delete state.data.sabitler[year][period];
+    if (!Object.keys(state.data.sabitler[year]).length) delete state.data.sabitler[year];
+  }
+  commit('Sabit silindi');
+}
+
+/* ---- Tarih kilitleri ---- */
+function openLockModal(idx = null) {
+  if (!state.settings?.hesapAyarlari) { showToast('Önce hesap ayarı JSON dosyasını yükleyin'); return; }
+  if (!Array.isArray(state.settings.hesapKilitleri)) state.settings.hesapKilitleri = [];
+  state.lockEditIndex = idx;
+  const src = idx === null ? state.settings.hesapAyarlari : (state.settings.hesapKilitleri[idx]?.degerler || {});
+  $('#lockModalTitle').textContent = idx === null ? 'Tarih kilidi ekle' : 'Tarih kilidini düzenle';
+  $('#lockModalNote').textContent = idx === null
+    ? 'Değerler mevcut hesap ayarlarından dolduruldu; boş bırakılanlar kilide dahil edilmez.'
+    : 'Bu kilidin kayıtlı değerleri düzenleniyor; boş bırakılanlar kilitten çıkarılır.';
+  $('#lockDate').value = idx === null ? new Date().toISOString().slice(0, 10) : (state.settings.hesapKilitleri[idx]?.tarih || '');
+  const keys = [...new Set([...Object.keys(state.settings.hesapAyarlari), ...Object.keys(src)])];
+  $('#lockFields').innerHTML = keys.map(k =>
+    `<label>${escapeHtml(k)}<input type="text" inputmode="decimal" class="lock-val" data-k="${escapeAttr(k)}" value="${escapeAttr(src[k] ?? '')}"></label>`).join('');
+  $('#lockModal').classList.add('open');
+}
+
+function applyLock(idx) {
+  const l = state.settings?.hesapKilitleri?.[idx];
+  if (!l) return;
+  if (!confirm(formatDate(l.tarih) + ' tarihli kilit değerleri mevcut hesap ayarlarının üzerine yazılacak. Onaylıyor musunuz?')) return;
+  state.settings.hesapAyarlari = { ...state.settings.hesapAyarlari, ...l.degerler };
+  commit('Kilit değerleri aktif ayarlara uygulandı');
+}
+
+function deleteLock(idx) {
+  const l = state.settings?.hesapKilitleri?.[idx];
+  if (!l) return;
+  if (!confirm(formatDate(l.tarih) + ' tarihli kilit silinsin mi?')) return;
+  state.settings.hesapKilitleri.splice(idx, 1);
+  commit('Kilit silindi');
+}
+
+/* ---- Bayram listeleri (milli + dini) ---- */
+function tarihGoster(t) {
+  const m = /^(\d{1,2})\.(\d{1,2})$/.exec(String(t).trim());
+  if (!m) return String(t);
+  const d = new Date(2026, Number(m[2]) - 1, Number(m[1]));
+  if (isNaN(d)) return String(t);
+  return d.getDate() + ' ' + d.toLocaleDateString('tr-TR', { month: 'long' });
+}
+
+function renderBayramlar() {
+  const mb = state.data.millibayramlar || {};
+  const milliRows = Object.entries(mb).map(([name, tarih]) => `
+    <div class="bayram-row">
+      <div class="bayram-info"><strong>${escapeHtml(name)}</strong><span>Her yıl · ${escapeHtml(tarihGoster(tarih))}</span></div>
+      <div class="bayram-actions">
+        <button class="row-action" title="Düzenle" data-medit="${escapeAttr(name)}">✎</button>
+        <button class="row-action" title="Sil" data-mdel="${escapeAttr(name)}">×</button>
+      </div>
+    </div>`).join('');
+  $('#milliList').innerHTML = milliRows || '<div class="empty">Milli bayram kaydı yok.</div>';
+  const db = state.data.dinibayramlar || [];
+  const diniRows = db.map((name, i) => `
+    <div class="bayram-row">
+      <div class="bayram-info"><strong>${escapeHtml(name)}</strong><span>Dini bayram günü adı</span></div>
+      <div class="bayram-actions">
+        <button class="row-action" title="Düzenle" data-dedit="${i}">✎</button>
+        <button class="row-action" title="Sil" data-ddel="${i}">×</button>
+      </div>
+    </div>`).join('');
+  $('#diniList').innerHTML = diniRows || '<div class="empty">Dini bayram kaydı yok.</div>';
+}
+
+function openBayramModal(type, target = null) {
+  state.bayramEdit = { type, target };
+  const isMilli = type === 'milli';
+  bayramSuggest?.reset();
+  $('#bayramModalTitle').textContent = target === null
+    ? (isMilli ? 'Milli bayram ekle' : 'Dini bayram ekle')
+    : (isMilli ? 'Milli bayramı düzenle' : 'Dini bayramı düzenle');
+  $('#bayramSubmit').textContent = target === null ? 'Ekle' : 'Kaydet';
+  $('#bayramDateLabel').style.display = isMilli ? '' : 'none';
+  $('#bayramDate').required = isMilli;
+  $('#bayramDateLabel').querySelector('.req-star').textContent = isMilli ? ' *' : '';
+  if (target === null) {
+    $('#bayramForm').reset();
+  } else if (isMilli) {
+    $('#bayramName').value = target;
+    $('#bayramDate').value = state.data.millibayramlar?.[target] || '';
+  } else {
+    $('#bayramName').value = state.data.dinibayramlar?.[target] || '';
+  }
+  $('#bayramModal').classList.add('open');
+}
+
+function deleteMilliBayram(name) {
+  if (!state.data.millibayramlar?.[name]) return;
+  if (!confirm('"' + name + '" milli bayramını silmek istiyor musunuz?')) return;
+  delete state.data.millibayramlar[name];
+  commit('Milli bayram silindi');
+}
+
+function deleteDiniBayram(idx) {
+  const name = state.data.dinibayramlar?.[idx];
+  if (name === undefined) return;
+  if (!confirm('"' + name + '" dini bayramını silmek istiyor musunuz?')) return;
+  state.data.dinibayramlar.splice(idx, 1);
+  commit('Dini bayram silindi');
+}
+
+function showToast(text) {
+  const el = $('#toast'); el.textContent = text; el.classList.add('show'); clearTimeout(showToast.timer); showToast.timer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+/* ---- Gezinme ve tema ---- */
+$$('.nav-item').forEach(btn => btn.onclick = () => {
+  $$('.nav-item').forEach(b => b.classList.remove('active')); btn.classList.add('active');
+  $$('.view').forEach(v => v.classList.remove('active'));
+  $(`#view-${btn.dataset.view}`).classList.add('active');
+  $('#sidebar').classList.remove('open');
+});
+$$('[data-go]').forEach(b => b.onclick = () => $$(`.nav-item[data-view="${b.dataset.go}"]`)[0]?.click());
+
+$('#menuBtn').onclick = () => $('#sidebar').classList.toggle('open');
+$('#themeBtn').onclick = () => { document.body.classList.toggle('dark'); localStorage.setItem('vardiyacepTheme', document.body.classList.contains('dark') ? 'dark' : 'light'); };
+if (localStorage.getItem('vardiyacepTheme') === 'dark') document.body.classList.add('dark');
+
+/* ---- Filtre ve arama ---- */
+$('#holidayFilters').onclick = e => {
+  if (!e.target.dataset.filter) return;
+  $$('#holidayFilters button').forEach(b => b.classList.remove('active')); e.target.classList.add('active');
+  state.holidayFilter = e.target.dataset.filter; renderHolidayTable();
+};
+$('#holidaySearch').oninput = renderHolidayTable;
+$('#globalSearch').oninput = e => {
+  const q = e.target.value.toLocaleLowerCase('tr');
+  if (!q) return;
+  $('#holidaySearch').value = q; state.holidayFilter = 'all'; $$('#holidayFilters button').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+  $$('.nav-item[data-view="tatiller"]')[0].click(); renderHolidayTable();
+};
+
+/* ---- Modaller: aç / kapat ---- */
+$$('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+$$('[data-close]').forEach(b => b.onclick = () => $('#' + b.dataset.close)?.classList.remove('open'));
+
+/* ---- Tatil formu (ekle + düzenle) ---- */
+$('#addHolidayBtn').onclick = () => openHolidayModal();
+$('#holidayTable').addEventListener('click', e => {
+  const ed = e.target.closest('[data-hedit]');
+  const del = e.target.closest('[data-hdel]');
+  if (ed) openHolidayModal(Number(ed.dataset.hedit));
+  if (del) deleteHoliday(Number(del.dataset.hdel));
+});
+$('#holidayForm').onsubmit = e => {
+  e.preventDefault();
+  const rec = { date: $('#holidayDate').value, type: $('#holidayType').value, label: $('#holidayLabel').value.trim() };
+  if (!rec.date || !rec.label) return;
+  const dup = state.data.tatiller.findIndex((h, i) => i !== state.editHolidayIndex && h.date === rec.date && String(h.label || '').toLocaleLowerCase('tr') === rec.label.toLocaleLowerCase('tr'));
+  if (dup !== -1) { showToast('Bu tarihte aynı adla bir tatil zaten var'); return; }
+  const isNew = state.editHolidayIndex === null;
+  if (isNew) state.data.tatiller.push(rec);
+  else state.data.tatiller[state.editHolidayIndex] = rec;
+  $('#holidayModal').classList.remove('open');
+  commit(isNew ? 'Tatil eklendi' : 'Tatil güncellendi');
+};
+
+/* ---- Yevmiye: hücre düzenleme (otomatik kayıt) ---- */
+$('#wageTable').addEventListener('change', e => {
+  const t = e.target;
+  if (!t.matches('.cell-input')) return;
+  const g = state.data.Gunluk_yevmiye?.[t.dataset.wy]?.[t.dataset.wp]?.[t.dataset.wr];
+  if (!g) return;
+  const raw = t.value.trim();
+  const v = Number(raw.replace(',', '.'));
+  if (raw === '') { delete g[t.dataset.wd]; }
+  else if (Number.isFinite(v)) { g[t.dataset.wd] = v; }
+  else { showToast('Geçerli bir sayı girin'); renderWage(); return; }
+  if (state.data) state.data.guncellemeTarihi = stamp();
+  persist(); renderYearChart(); renderStats();
+});
+$('#wageTable').addEventListener('click', e => {
+  const del = e.target.closest('[data-wdel]');
+  if (!del) return;
+  const role = del.dataset.wdel;
+  if (!confirm('"' + role + '" görevini ' + state.selectedYear + ' · ' + periodLabel(state.selectedPeriod) + ' döneminden silmek istiyor musunuz?')) return;
+  delete state.data.Gunluk_yevmiye?.[state.selectedYear]?.[state.selectedPeriod]?.[role];
+  commit('Görev silindi');
+});
+
+/* ---- Yevmiye: yeni yıl ---- */
+$('#addYearBtn').onclick = () => { $('#yearForm').reset(); $('#yearModal').classList.add('open'); };
+$('#yearForm').onsubmit = e => {
+  e.preventDefault();
+  const y = $('#newYearInput').value.trim();
+  if (!/^\d{4}$/.test(y)) { showToast('4 haneli bir yıl girin (örn. 2027)'); return; }
+  state.data.Gunluk_yevmiye ??= {};
+  if (state.data.Gunluk_yevmiye[y]) { showToast(y + ' yılı zaten var'); return; }
+  state.data.Gunluk_yevmiye[y] = { ilk6: {}, son6: {} };
+  state.selectedYear = y; state.selectedPeriod = 'ilk6';
+  $('#yearModal').classList.remove('open');
+  commit(y + ' yılı eklendi');
+};
+
+/* ---- Yevmiye: yeni dönem ---- */
+$('#addPeriodBtn').onclick = () => {
+  if (!state.selectedYear) { showToast('Önce bir yıl ekleyin'); return; }
+  $('#periodForm').reset();
+  $('#periodModal').classList.add('open');
+};
+$('#periodForm').onsubmit = e => {
+  e.preventDefault();
+  const p = $('#periodNameInput').value.trim();
+  const wy = state.data.Gunluk_yevmiye?.[state.selectedYear];
+  if (!p || !wy) return;
+  if (wy[p]) { showToast('Bu dönem zaten var'); return; }
+  wy[p] = {};
+  state.selectedPeriod = p;
+  $('#periodModal').classList.remove('open');
+  commit('Dönem eklendi');
+};
+
+/* ---- Yevmiye: yeni görev ---- */
+$('#addRoleBtn').onclick = () => {
+  if (!state.selectedYear || !state.selectedPeriod) { showToast('Önce yıl ve dönem seçin'); return; }
+  $('#roleName').value = '';
+  roleSuggest?.reset();
+  $('#roleDegreeFields').innerHTML = currentDegrees().map(d => `<label>${escapeHtml(d)}<input type="text" inputmode="decimal" class="role-degree" data-d="${escapeAttr(d)}" placeholder="0,00"></label>`).join('');
+  $('#roleModal').classList.add('open');
+};
+$('#roleForm').onsubmit = e => {
+  e.preventDefault();
+  const name = $('#roleName').value.trim();
+  const group = state.data.Gunluk_yevmiye?.[state.selectedYear]?.[state.selectedPeriod];
+  if (!name || !group) return;
+  if (group[name]) { showToast('Bu görev bu dönemde zaten var'); return; }
+  const vals = {};
+  $$('#roleDegreeFields .role-degree').forEach(inp => {
+    const raw = inp.value.trim();
+    if (raw === '') return;
+    const v = Number(raw.replace(',', '.'));
+    if (Number.isFinite(v)) vals[inp.dataset.d] = v;
+  });
+  group[name] = vals;
+  $('#roleModal').classList.remove('open');
+  commit('Görev eklendi');
+};
+
+/* ---- Sabitler: ekle / düzenle / sil ---- */
+$('#addConstantBtn').onclick = () => openSabitlerModal();
+$('#constantTable').addEventListener('click', e => {
+  const ed = e.target.closest('[data-cedit]');
+  const del = e.target.closest('[data-cdel]');
+  if (ed) openSabitlerModal(ed.dataset.cyear, ed.dataset.cperiod);
+  if (del) deleteConstant(del.dataset.cyear, del.dataset.cperiod);
+});
+$('#addPairBtn').onclick = () => {
+  $('#sabitlerPairs').insertAdjacentHTML('beforeend', pairRow());
+  bindPairSuggests();
+};
+$('#sabitlerPairs').addEventListener('click', e => {
+  const del = e.target.closest('.pair-del');
+  if (del) del.closest('.pair-row').remove();
+});
+$('#sabitlerForm').onsubmit = e => {
+  e.preventDefault();
+  const year = $('#sabitlerYear').value.trim();
+  const period = $('#sabitlerPeriod').value;
+  if (!year) { showToast('Yıl gerekli'); return; }
+  const values = {};
+  let bad = false;
+  $$('#sabitlerPairs .pair-row').forEach(row => {
+    const k = row.querySelector('.pair-key').value.trim();
+    const raw = row.querySelector('.pair-val').value.trim();
+    if (!k && raw === '') return;
+    const v = Number(raw.replace(',', '.'));
+    if (!k || raw === '' || !Number.isFinite(v)) { bad = true; return; }
+    values[k] = v;
+  });
+  if (bad) { showToast('Tüm parametreler için ad ve sayısal değer gerekli'); return; }
+  if (!Object.keys(values).length) { showToast('En az bir parametre girin'); return; }
+  if (state.sabitlerEdit) {
+    const oy = state.sabitlerEdit.year, op = state.sabitlerEdit.period;
+    if (state.data.sabitler?.[oy]) {
+      delete state.data.sabitler[oy][op];
+      if (!Object.keys(state.data.sabitler[oy]).length) delete state.data.sabitler[oy];
+    }
+  }
+  state.data.sabitler ??= {};
+  state.data.sabitler[year] ??= {};
+  state.data.sabitler[year][period] = values;
+  $('#sabitlerModal').classList.remove('open');
+  commit('Sabitler kaydedildi');
+};
+
+/* ---- Hesap ayarları: kaydet ---- */
+$('#saveSettingsBtn').onclick = () => {
+  if (!state.settings) { showToast('Önce hesap ayarı JSON dosyasını yükleyin'); return; }
+  let bad = 0;
+  $$('[data-setting]').forEach(input => {
+    const raw = String(input.value).trim();
+    const v = Number(raw.replace(',', '.'));
+    if (raw === '' || !Number.isFinite(v)) { bad++; return; }
+    state.settings.hesapAyarlari[input.dataset.setting] = v;
+  });
+  commit(bad ? `Ayarlar kaydedildi (${bad} geçersiz alan atlandı)` : 'Ayarlar kaydedildi');
+};
+
+/* ---- Hesap ayarları: tarih kilitleri ---- */
+$('#addLockBtn').onclick = () => openLockModal();
+$('#lockList').addEventListener('click', e => {
+  const ap = e.target.closest('[data-lockapply]');
+  const ed = e.target.closest('[data-lockedit]');
+  const del = e.target.closest('[data-lockdel]');
+  if (ap) applyLock(Number(ap.dataset.lockapply));
+  if (ed) openLockModal(Number(ed.dataset.lockedit));
+  if (del) deleteLock(Number(del.dataset.lockdel));
+});
+$('#lockForm').onsubmit = e => {
+  e.preventDefault();
+  const degerler = {};
+  $$('#lockFields .lock-val').forEach(inp => {
+    const raw = inp.value.trim();
+    if (raw === '') return;
+    const v = Number(raw.replace(',', '.'));
+    if (Number.isFinite(v)) degerler[inp.dataset.k] = v;
+  });
+  if (!Object.keys(degerler).length) { showToast('En az bir değer girin'); return; }
+  const rec = { tarih: $('#lockDate').value, degerler };
+  if (state.lockEditIndex === null) state.settings.hesapKilitleri.push(rec);
+  else state.settings.hesapKilitleri[state.lockEditIndex] = rec;
+  state.settings.hesapKilitleri.sort((a, b) => (a.tarih || '').localeCompare(b.tarih || ''));
+  $('#lockModal').classList.remove('open');
+  commit('Tarih kilidi kaydedildi');
+};
+
+/* ---- Bayram listeleri: ekle / düzenle / sil ---- */
+$('#addMilliBtn').onclick = () => openBayramModal('milli');
+$('#addDiniBtn').onclick = () => openBayramModal('dini');
+$('#milliList').addEventListener('click', e => {
+  const ed = e.target.closest('[data-medit]');
+  const del = e.target.closest('[data-mdel]');
+  if (ed) openBayramModal('milli', ed.dataset.medit);
+  if (del) deleteMilliBayram(del.dataset.mdel);
+});
+$('#diniList').addEventListener('click', e => {
+  const ed = e.target.closest('[data-dedit]');
+  const del = e.target.closest('[data-ddel]');
+  if (ed) openBayramModal('dini', Number(ed.dataset.dedit));
+  if (del) deleteDiniBayram(Number(del.dataset.ddel));
+});
+$('#bayramForm').onsubmit = e => {
+  e.preventDefault();
+  const name = $('#bayramName').value.trim();
+  if (!name) return;
+  const { type, target } = state.bayramEdit || {};
+  if (type === 'milli') {
+    const m = /^(\d{1,2})\.(\d{1,2})$/.exec($('#bayramDate').value.trim());
+    if (!m || Number(m[1]) < 1 || Number(m[1]) > 31 || Number(m[2]) < 1 || Number(m[2]) > 12) {
+      showToast('Tarih GG.AA biçiminde olmalı (örn. 30.08)'); return;
+    }
+    const tarih = String(m[1]).padStart(2, '0') + '.' + String(m[2]).padStart(2, '0');
+    const mb = state.data.millibayramlar ??= {};
+    const dup = Object.keys(mb).some(k => k !== target && k.toLocaleLowerCase('tr') === name.toLocaleLowerCase('tr'));
+    if (dup) { showToast('Bu adda bir milli bayram zaten var'); return; }
+    const yeni = {};
+    let replaced = false;
+    Object.entries(mb).forEach(([k, v]) => {
+      if (k === target) { yeni[name] = tarih; replaced = true; }
+      else yeni[k] = v;
+    });
+    if (!replaced) yeni[name] = tarih;
+    state.data.millibayramlar = yeni;
+    $('#bayramModal').classList.remove('open');
+    commit(target === null ? 'Milli bayram eklendi' : 'Milli bayram güncellendi');
+  } else {
+    const db = state.data.dinibayramlar ??= [];
+    const dup = db.some((n, i) => i !== target && String(n).toLocaleLowerCase('tr') === name.toLocaleLowerCase('tr'));
+    if (dup) { showToast('Bu dini bayram zaten var'); return; }
+    if (target === null) db.push(name);
+    else db[target] = name;
+    $('#bayramModal').classList.remove('open');
+    commit(target === null ? 'Dini bayram eklendi' : 'Dini bayram güncellendi');
+  }
+};
+
+/* ---- JSON yükleme ---- */
+$('#importBtn').onclick = () => $('#fileInput').click();
+$('#fileInput').onchange = async e => {
+  let loaded = [];
+  for (const file of e.target.files) {
+    try {
+      const json = JSON.parse(await file.text());
+      if (json.veriler) {
+        state.data = normalizeData(json.veriler);
+        if (json.hesapAyarlari) state.settings = json.hesapAyarlari;
+        loaded.push('Yedek paketi');
+      } else if (json.dosyaTuru === 'vardiyacep-hesap-ayarlari' || json.hesapAyarlari) {
+        state.settings = json; loaded.push('Hesap ayarları');
+      } else if (json.dosyaTuru === 'vardiyacep-tam-yedek' || json.tatiller || json.Gunluk_yevmiye) {
+        state.data = normalizeData(json); loaded.push('Veri dosyası');
+      } else showToast('Dosya türü tanınmadı');
+    } catch (err) { showToast(`${file.name} okunamadı`); }
+  }
+  persist(); renderAll();
+  if (loaded.length) showToast(`${loaded.join(' + ')} yüklendi`);
+  e.target.value = '';
+};
+
+/* ---- JSON indirme ---- */
+$('#exportBtn').onclick = () => {
+  const payload = { veriler: state.data, hesapAyarlari: state.settings };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = url; a.download = `VardiyaCep_${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(url); showToast('JSON dosyası indirildi');
+};
+
+/* ---- Hazır seçim bağlama (uygulama içi sabit listeler) ---- */
+const holidaySuggest = attachSuggest($('#holidayLabel'), () => SUGGEST.diniBayram);
+const roleSuggest = attachSuggest($('#roleName'), () => SUGGEST.gorev);
+const bayramSuggest = attachSuggest($('#bayramName'), () => (state.bayramEdit?.type === 'dini' ? SUGGEST.diniBayram : SUGGEST.milliBayram));
+
+loadLocal();
+
+
+</script>
+</body></html>
